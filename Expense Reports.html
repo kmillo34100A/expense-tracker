@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Reports</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap">
+<style>
+:root{--g:#00C853;--r:#FF1F1F;--bg:#020617;--card:#0f172a;--field:#1e293b;--border:#1e293b;--border2:#334155;--text:#f1f5f9;--strong:#fff;--muted:#94a3b8;--redtxt:#ff6b6b;--gtint:#052e1a;--rtint:#1a0b16;--ink:#020617}
+[data-theme=light]{--bg:#f1f5f9;--card:#fff;--field:#f1f5f9;--border:#e2e8f0;--border2:#cbd5e1;--text:#0f172a;--strong:#0f172a;--muted:#475569;--redtxt:#c81414;--gtint:#e3f8ec;--rtint:#fdecec;--ink:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0}
+.app{display:flex;flex-wrap:wrap;min-height:100vh}
+nav{flex:1 1 210px;max-width:250px;background:var(--card);border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:18px;font-weight:900;padding:0 10px 16px}.logo b{color:var(--g)}
+.nb{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;border:0;background:transparent;color:var(--muted);text-align:left;cursor:pointer;font-weight:600;width:100%}
+.nb:hover{color:var(--text)}.nb.on{background:var(--field);color:var(--strong);font-weight:700}
+main{flex:999 1 620px;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:760px){nav{max-width:none;flex-direction:row;flex-wrap:wrap;padding:12px;border-right:0;border-bottom:1px solid var(--border)}.logo{width:100%;padding:0 6px 4px}.nb{width:auto;flex:1 1 auto;justify-content:center;padding:0 10px}main{padding:16px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+.muted{color:var(--muted)}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--border2);background:transparent;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.bg{background:var(--g);border-color:var(--g);color:var(--ink);font-weight:700}
+.br{background:var(--r);border-color:var(--r);color:#fff;font-weight:700}
+.bs{background:var(--field);font-weight:700}
+.bsm{min-height:36px;padding:0 10px;font-size:13px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.big{font-size:26px;font-weight:700;margin-top:6px}
+.cols{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.c3{flex:3 1 520px;min-width:0}.c1{flex:1 1 250px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+th{color:var(--muted);font-weight:600;padding:8px 6px}
+td{padding:10px 6px;border-top:1px solid var(--border)}
+.num{text-align:right}
+.ok{color:var(--g)}.bad{color:var(--redtxt)}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--field);font-size:12px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--border2);background:var(--field)}
+textarea{min-height:84px;resize:vertical}
+label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--border2);background:var(--card);cursor:pointer;font-weight:600}
+.chip.on{border:2px solid var(--g);background:var(--gtint);font-weight:700}
+.hero{border-radius:12px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.hero.g{border:1px solid var(--g);background:var(--gtint)}.hero.r{border:1px solid var(--r);background:var(--rtint)}
+.cap{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.bar{height:8px;border-radius:99px;background:var(--field);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--g)}
+.back{position:fixed;inset:0;background:rgba(2,6,23,.7);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:10}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:20px;width:100%;max-width:460px;display:flex;flex-direction:column;gap:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:44px;border-radius:8px;border:1px solid var(--border2);background:transparent;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--field);border-color:var(--muted);font-weight:700}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--field);border:1px solid var(--border2);padding:12px 18px;border-radius:10px;z-index:20;display:none}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Sections" id="nav"></nav>
+<main id="main"></main>
+</div>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const KEY = 'expenseReportsV1';
+const POCKETS = { wallet: 'Wallet (Cartera)', account: 'Account', savings: 'Savings' };
+const FORS = ['Me', 'Family', 'Me + Family', 'Something else'];
+const uid = () => Math.random().toString(36).slice(2, 10);
+const fmt = n => (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => iso(new Date());
+const ym = s => s.slice(0, 7);
+const parseAmt = v => parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
+const monthLabel = m => new Date(+m.slice(0, 4), +m.slice(5, 7) - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
+const shiftMonth = (m, d) => { const x = new Date(+m.slice(0, 4), +m.slice(5, 7) - 1 + d, 1); return iso(x).slice(0, 7); };
+const dayLabel = s => new Date(s + 'T12:00:00').toLocaleString('en-US', { month: 'short', day: 'numeric' });
+const forLabel = t => (t.forWho === 'Something else' && t.forOther) ? t.forOther : (t.forWho || '');
+
+function seed() {
+  const gym = uid();
+  const e = (date, amount, pocket, why, forWho, x = {}) => ({ id: uid(), date, type: 'expense', amount, pocket, why, forWho, ...x });
+  return {
+    v: 1, savedAt: 0, theme: 'dark',
+    opening: { wallet: 1565500, account: 855000, savings: 2000000, date: '2026-12-01' },
+    salary: { monthly: 2450000, paydays: [15, 30] },
+    bills: [{ id: gym, name: 'Gym', amount: 70000 }],
+    tx: [
+      e('2026-12-01', 102000, 'wallet', '', 'Me'),
+      e('2026-12-01', 120000, 'wallet', 'Teeth', 'Me'),
+      e('2026-12-01', 155000, 'wallet', 'Phone repair', 'Me'),
+      e('2026-12-06', 488500, 'wallet', 'Coveñas', 'Me + Family'),
+      e('2026-12-07', 22000, 'account', 'Wi-Fi while visiting my parents', 'Me'),
+      e('2026-12-08', 100000, 'wallet', 'Travel back', 'Me'),
+      e('2026-12-08', 70000, 'wallet', 'Gym', 'Me', { billId: gym }),
+      { id: uid(), date: '2026-12-10', type: 'transfer', amount: 200000, pocket: 'wallet', to: 'savings', why: 'Move to savings' },
+      { id: uid(), date: '2026-12-10', type: 'transfer', amount: 800000, pocket: 'account', to: 'savings', why: 'Move to savings' },
+      e('2026-12-14', 50000, 'wallet', 'Health protection', 'Me')
+    ],
+    checks: []
+  };
+}
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || !S.tx) S = seed();
+const view = { tab: 'overview', month: today().slice(0, 7), payPocket: 'account', counted: { wallet: '250000', account: '33000', savings: '' }, q: '', ft: 'all' };
+let modal = null;
+
+/* ---------- saving, linked file ---------- */
+let fileHandle = null, fileState = 'none', writeTimer = null;
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('expenseReports', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+const idbGet = async k => { try { const d = await idb(); return await new Promise(res => { const q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); } catch (e) { return null; } };
+const idbSet = async (k, v) => { try { const d = await idb(); d.transaction('kv', 'readwrite').objectStore('kv').put(v, k); } catch (e) { } };
+function save() {
+  S.savedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+  if (fileHandle && fileState === 'ok') { clearTimeout(writeTimer); writeTimer = setTimeout(writeFile, 600); }
+  if (gState === 'ok') { clearTimeout(gTimer); gTimer = setTimeout(gAutoPush, 1500); }
+}
+
+/* ---------- Google Drive sync ---------- */
+const GK = 'expenseReportsGoogle', SCOPE = 'https://www.googleapis.com/auth/drive.file', GNAME = 'expense-reports-data.json';
+let G; try { G = JSON.parse(localStorage.getItem(GK)) || {}; } catch (e) { G = {}; }
+let gState = (G.clientId && G.on) ? 'ask' : 'none', gTok = null, gExp = 0, gClient = null, gPending = null, gTimer = null, gMsg = '', gLast = 0, gTried = false;
+const gSave = () => { try { localStorage.setItem(GK, JSON.stringify(G)); } catch (e) { } };
+function loadGsi() {
+  return new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.oauth2) return res();
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = res; s.onerror = () => rej(new Error('Could not load Google sign-in. Are you online?')); document.head.appendChild(s);
+  });
+}
+function gInit() {
+  gClient = google.accounts.oauth2.initTokenClient({
+    client_id: G.clientId, scope: SCOPE,
+    callback: r => { if (!gPending) return; const p = gPending; gPending = null; if (r.error) return p.rej(new Error(r.error)); gTok = r.access_token; gExp = Date.now() + (r.expires_in - 60) * 1000; p.res(gTok); },
+    error_callback: e => { if (!gPending) return; const p = gPending; gPending = null; p.rej(new Error(e.type || 'closed')); }
+  });
+  gClient._cid = G.clientId;
+}
+async function gAuth(prompt) { await loadGsi(); if (!gClient || gClient._cid !== G.clientId) gInit(); return new Promise((res, rej) => { gPending = { res, rej }; gClient.requestAccessToken({ prompt }); }); }
+async function gTokenOk() { return (gTok && Date.now() < gExp) ? gTok : gAuth(''); }
+async function gApi(url, opt = {}) {
+  const t = await gTokenOk();
+  const r = await fetch(url, { ...opt, headers: { Authorization: 'Bearer ' + t, ...(opt.headers || {}) } });
+  if (r.status === 401) { gTok = null; throw new Error('expired'); }
+  if (!r.ok) throw new Error('Drive error ' + r.status);
+  return r;
+}
+async function gFind() {
+  if (G.fileId) { try { const j = await (await gApi('https://www.googleapis.com/drive/v3/files/' + G.fileId + '?fields=id,trashed')).json(); if (!j.trashed) return G.fileId; } catch (e) { if (e.message === 'expired') throw e; } }
+  const q = encodeURIComponent("name='" + GNAME + "' and trashed=false");
+  const j = await (await gApi('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id)&orderBy=' + encodeURIComponent('modifiedTime desc'))).json();
+  return j.files && j.files[0] ? j.files[0].id : null;
+}
+async function gPush() {
+  const body = JSON.stringify(S);
+  if (!G.fileId) {
+    const bd = 'er' + uid(), meta = JSON.stringify({ name: GNAME, mimeType: 'application/json' });
+    const mp = `--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${bd}--`;
+    const r = await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body: mp });
+    G.fileId = (await r.json()).id; gSave();
+  } else await gApi('https://www.googleapis.com/upload/drive/v3/files/' + G.fileId + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
+}
+async function gSync(manual) {
+  if (!G.clientId) return; gState = 'busy'; gMsg = ''; render();
+  try {
+    const id = await gFind();
+    if (id) {
+      G.fileId = id; const d = await (await gApi('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media')).json();
+      if (d && Array.isArray(d.tx) && (d.savedAt || 0) > (S.savedAt || 0)) { S = d; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } gMsg = 'Loaded newer data from Google Drive.'; }
+      else if (!d || (d.savedAt || 0) < (S.savedAt || 0) || !Array.isArray(d.tx)) await gPush();
+    } else { G.fileId = null; await gPush(); }
+    G.on = true; gSave(); gState = 'ok'; gLast = Date.now();
+    if (manual) toast(gMsg || 'Google Drive is up to date.');
+  } catch (e) { gState = 'ask'; gMsg = e.message === 'expired' ? 'Google needs you to sign in again.' : e.message; if (manual) toast(gMsg); }
+  render();
+}
+async function gAutoPush() { try { await gPush(); gLast = Date.now(); } catch (e) { gState = 'ask'; gMsg = 'Could not save to Google Drive. Tap Reconnect.'; } render(); }
+function gConnect() {
+  const v = (document.getElementById('gcid') || {}).value;
+  if (v !== undefined) { G.clientId = v.trim(); gSave(); }
+  if (!G.clientId) { toast('Paste your Google Client ID first.'); return; }
+  if (location.protocol === 'file:') { toast('Google sign-in does not work from a file. Open the app from your https web address.'); return; }
+  gTok = null; gSync(true);
+}
+function gDisconnect() { if (gTok && window.google) try { google.accounts.oauth2.revoke(gTok, () => { }); } catch (e) { } G = { clientId: G.clientId }; gSave(); gState = 'none'; gTok = null; render(); toast('Disconnected. Your file stays in Google Drive.'); }
+document.addEventListener('pointerdown', () => { if (gState === 'ask' && G.on && !gTried) { gTried = true; gSync(false); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && gState === 'ok' && gTok && Date.now() < gExp) gSync(false); });
+async function writeFile() {
+  try { const w = await fileHandle.createWritable(); await w.write(JSON.stringify(S, null, 2)); await w.close(); } catch (e) { fileState = 'lost'; render(); }
+}
+async function initFile() {
+  fileHandle = await idbGet('handle');
+  if (fileHandle) { fileState = 'ask'; try { if ((await fileHandle.queryPermission({ mode: 'readwrite' })) === 'granted') await reconnect(false); } catch (e) { } }
+  render();
+}
+async function reconnect(ask = true) {
+  try {
+    if (ask && (await fileHandle.requestPermission({ mode: 'readwrite' })) !== 'granted') return;
+    const f = await fileHandle.getFile(); const txt = await f.text();
+    if (txt.trim()) { const d = JSON.parse(txt); if (d && d.tx && (d.savedAt || 0) > (S.savedAt || 0)) { S = d; localStorage.setItem(KEY, JSON.stringify(S)); } }
+    fileState = 'ok'; await writeFile(); render(); if (ask) toast('Linked file is up to date.');
+  } catch (e) { fileState = 'lost'; render(); }
+}
+async function linkFile() {
+  if (!window.showSaveFilePicker) { toast('This browser cannot link a file. Use Export and Import instead.'); return; }
+  try {
+    fileHandle = await showSaveFilePicker({ suggestedName: 'expense-reports-data.json', types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+    await idbSet('handle', fileHandle); fileState = 'ok'; await writeFile(); render(); toast('Linked. Every change now saves to that file.');
+  } catch (e) { }
+}
+async function openLinked() {
+  if (!window.showOpenFilePicker) { toast('This browser cannot open a linked file. Use Import instead.'); return; }
+  try {
+    const [h] = await showOpenFilePicker({ types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+    const d = JSON.parse(await (await h.getFile()).text());
+    if (!d || !d.tx) throw 0;
+    S = d; fileHandle = h; await idbSet('handle', h); fileState = 'ok'; save(); render(); toast('Loaded and linked.');
+  } catch (e) { toast('That file is not an Expense Reports backup.'); }
+}
+
+/* ---------- calculations ---------- */
+function balances() {
+  const b = { ...S.opening }; delete b.date;
+  for (const t of S.tx) {
+    if (t.type === 'expense') b[t.pocket] -= t.amount;
+    else if (t.type === 'income') b[t.pocket] += t.amount;
+    else if (t.type === 'transfer') { b[t.pocket] -= t.amount; b[t.to] += t.amount; }
+  }
+  return b;
+}
+const monthTx = m => S.tx.filter(t => ym(t.date) === m).sort((a, b) => b.date.localeCompare(a.date));
+function sums(m) {
+  const tx = monthTx(m); let spent = 0, income = 0, salary = 0; const by = {};
+  for (const t of tx) {
+    if (t.type === 'expense') { spent += t.amount; const k = forLabel(t) || 'No one set'; by[k] = (by[k] || 0) + t.amount; }
+    if (t.type === 'income') { income += t.amount; if (t.incomeType === 'Salary') salary += t.amount; }
+  }
+  return { spent, income, salary, by };
+}
+function salaryDue() {
+  const cm = today().slice(0, 7), n = S.salary.paydays.length, per = Math.round(S.salary.monthly / n);
+  const got = S.tx.filter(t => t.type === 'income' && t.incomeType === 'Salary' && ym(t.date) === cm).length;
+  if (got >= n) return { done: true };
+  const days = [...S.salary.paydays].sort((a, b) => a - b), day = days[got];
+  return { idx: got + 1, n, per, day, due: +today().slice(8) >= day };
+}
+
+/* ---------- rendering ---------- */
+const TABS = [['overview', 'Overview'], ['moves', 'Movements'], ['check', 'Money check'], ['bills', 'Monthly bills'], ['backup', 'Backup & settings']];
+function render() {
+  document.documentElement.dataset.theme = S.theme || 'dark';
+  document.getElementById('nav').innerHTML = '<div class="logo">EXPENSE <b>REPORTS</b></div>' + TABS.map(([k, l]) => `<button class="nb ${view.tab === k ? 'on' : ''}" data-act="tab" data-v="${k}">${l}</button>`).join('') + gPill();
+  const f = { overview, moves, check, bills, backup }[view.tab];
+  document.getElementById('main').innerHTML = f();
+  renderModal();
+}
+function gPill() {
+  if (gState === 'none') return '';
+  const m = { ok: ['ok', 'Google Drive: synced'], busy: ['muted', 'Google Drive: syncing…'], ask: ['bad', 'Google Drive: tap anywhere to reconnect'] }[gState];
+  return `<div class="${m[0]}" style="padding:10px 12px;font-size:12px;margin-top:auto">${m[1]}</div>`;
+}
+function head(title) {
+  return `<header class="row sp"><div class="row" style="gap:10px"><button class="btn bsm" data-act="mprev" aria-label="Previous month">&lt;</button><div><h1 style="font-size:24px;font-weight:900">${esc(title || monthLabel(view.month))}</h1><div class="muted">Amounts in Colombian pesos</div></div><button class="btn bsm" data-act="mnext" aria-label="Next month">&gt;</button></div>
+  <div class="row"><button class="btn bg" data-act="new" data-v="income">+ Income</button><button class="btn bs" data-act="new" data-v="transfer">Transfer</button><button class="btn br" data-act="new" data-v="expense">+ Expense</button></div></header>`;
+}
+function lastCheckLine() {
+  const c = S.checks[S.checks.length - 1];
+  if (!c) return '<div class="muted">No money check yet.</div>';
+  const d = c.counted - c.records;
+  return `<div class="${d === 0 ? 'ok' : 'bad'}">Last check (${dayLabel(c.date)}, ${POCKETS[c.pocket]}): ${d === 0 ? 'matched' : (d < 0 ? fmt(-d) + ' missing' : fmt(d) + ' extra')}</div>`;
+}
+function payCard() {
+  const d = salaryDue();
+  if (d.done) return `<section class="hero g"><div><div class="cap">Salary</div><div style="font-weight:700;margin-top:4px">All salary payments for this month are in.</div></div></section>`;
+  const chips = Object.keys(POCKETS).map(k => `<button class="chip ${view.payPocket === k ? 'on' : ''}" data-act="paypocket" data-v="${k}">${POCKETS[k].split(' ')[0]}</button>`).join('');
+  return `<section class="hero ${d.due ? 'g' : ''}" style="${d.due ? '' : 'border:1px solid var(--border);background:var(--card)'}">
+  <div style="flex:1 1 300px"><div class="cap">${d.due ? 'Payment expected' : 'Next payment: day ' + d.day} · salary ${d.idx} of ${d.n}</div>
+  <label style="margin-top:8px;max-width:280px">Amount received<input id="payAmt" inputmode="numeric" value="${(parseAmt(view.payAmt) || d.per).toLocaleString('en-US')}"></label>
+  <div class="muted" style="margin:10px 0 6px">It landed in:</div><div class="chips">${chips}</div></div>
+  <button class="btn bg" style="min-height:56px;padding:0 28px;font-size:16px" data-act="paid">Mark as received</button></section>`;
+}
+function overview() {
+  const b = balances(), s = sums(view.month), cm = view.month, per = S.salary.monthly;
+  const move = monthTx(cm).slice(0, 8);
+  const forRows = Object.entries(s.by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="row sp"><span>${esc(k)}</span><span>${fmt(v)}</span></div>`).join('') || '<div class="muted">Nothing yet.</div>';
+  const pct = Math.min(100, Math.round(s.salary / per * 100));
+  return head() + (cm === today().slice(0, 7) ? payCard() : '') + `
+  <section class="card row sp" style="gap:14px"><div><div class="cap">Money check</div>${lastCheckLine()}</div><button class="btn" data-act="tab" data-v="check">Check my money</button></section>
+  <section class="grid4">
+    ${Object.keys(POCKETS).map(k => `<div class="card"><div class="muted">${POCKETS[k]}</div><div class="big">${fmt(b[k])}</div></div>`).join('')}
+    <div class="card"><div class="muted">Spent in ${esc(monthLabel(cm).split(' ')[0])}</div><div class="big">${fmt(s.spent)}</div><div class="muted">Transfers not counted</div></div>
+  </section>
+  <div class="cols"><section class="card c3"><div class="row sp" style="margin-bottom:8px"><h2 style="font-size:16px">Latest movements</h2><button class="btn bsm" data-act="tab" data-v="moves">See all</button></div>${txTable(move, false)}</section>
+  <div class="c1">
+    <section class="card"><h2 style="font-size:16px;margin-bottom:10px">Income</h2>
+      <div class="row sp"><span>Salary</span><span>${fmt(s.salary)} of ${fmt(per)}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="row sp" style="margin-top:10px"><span>Total received</span><b>${fmt(s.income)}</b></div></section>
+    <section class="card"><h2 style="font-size:16px;margin-bottom:10px">Spent for</h2><div style="display:flex;flex-direction:column;gap:8px">${forRows}</div></section>
+    <section class="card"><h2 style="font-size:16px;margin-bottom:10px">Monthly bills</h2>${billsMini(cm)}</section>
+  </div></div>`;
+}
+function billPaid(b, m) { return S.tx.some(t => t.billId === b.id && ym(t.date) === m); }
+function billsMini(m) {
+  if (!S.bills.length) return '<div class="muted">No monthly bills yet.</div>';
+  return S.bills.map(b => `<div class="row sp" style="margin-bottom:6px"><span>${esc(b.name)}</span>${billPaid(b, m) ? '<span class="ok">Paid</span>' : `<button class="btn bsm" data-act="paybill" data-v="${b.id}">Pay ${fmt(b.amount)}</button>`}</div>`).join('');
+}
+function txTable(list, actions) {
+  if (!list.length) return '<div class="empty">No movements here yet.</div>';
+  return `<div class="tw"><table><thead><tr><th>Date</th><th>Why / what</th><th>For</th><th>Pocket</th><th class="num">Amount</th>${actions ? '<th></th>' : ''}</tr></thead><tbody>${list.map(t => {
+    const kind = t.type === 'transfer' ? `${POCKETS[t.pocket].split(' ')[0]} → ${POCKETS[t.to].split(' ')[0]}` : POCKETS[t.pocket].split(' ')[0];
+    const why = t.why ? esc(t.why) : `<button class="btn bsm" data-act="edit" data-v="${t.id}">Add a reason</button>`;
+    const who = t.type === 'transfer' ? '<span class="muted">Own money</span>' : t.type === 'income' ? `<span class="tag">${esc(t.incomeType || 'Income')}</span>` : esc(forLabel(t));
+    const amt = t.type === 'income' ? `<span class="ok">+${fmt(t.amount)}</span>` : t.type === 'transfer' ? `<span class="muted">${fmt(t.amount)}</span>` : fmt(t.amount);
+    return `<tr><td>${dayLabel(t.date)}</td><td style="white-space:normal;min-width:140px">${why}</td><td>${who}</td><td>${kind}</td><td class="num">${amt}</td>${actions ? `<td class="num"><button class="btn bsm" data-act="edit" data-v="${t.id}">Edit</button></td>` : ''}</tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function moves() {
+  let list = monthTx(view.month);
+  if (view.ft !== 'all') list = list.filter(t => t.type === view.ft);
+  if (view.q) list = list.filter(t => (t.why + ' ' + forLabel(t)).toLowerCase().includes(view.q.toLowerCase()));
+  const sel = ['all', 'expense', 'income', 'transfer'].map(k => `<button class="chip ${view.ft === k ? 'on' : ''}" data-act="ft" data-v="${k}">${k === 'all' ? 'All' : k[0].toUpperCase() + k.slice(1)}</button>`).join('');
+  return head() + `<section class="card"><div class="row sp" style="margin-bottom:12px"><div class="chips">${sel}</div><input id="q" placeholder="Search a reason or person" value="${esc(view.q)}" style="max-width:280px"></div>${txTable(list, true)}</section>`;
+}
+function check() {
+  const b = balances();
+  const rows = Object.keys(POCKETS).map(k => `<div class="card" style="display:flex;flex-direction:column;gap:10px" id="ck_${k}">
+    <div class="row sp"><b>${POCKETS[k]}</b><span class="muted">Records say <b style="color:var(--text)">${fmt(b[k])}</b></span></div>
+    <label>How much do you really have?<input class="cin" data-k="${k}" inputmode="numeric" value="${view.counted[k] ? Number(view.counted[k]).toLocaleString('en-US') : ''}" placeholder="$ 0"></label>
+    <div id="res_${k}"></div></div>`).join('');
+  const hist = S.checks.slice(-8).reverse().map(c => { const d = c.counted - c.records; return `<tr><td>${dayLabel(c.date)}</td><td>${POCKETS[c.pocket]}</td><td class="num">${fmt(c.records)}</td><td class="num">${fmt(c.counted)}</td><td class="num ${d === 0 ? 'ok' : 'bad'}">${d === 0 ? 'Matched' : fmt(d)}</td></tr>`; }).join('');
+  setTimeout(() => Object.keys(POCKETS).forEach(updateCheck), 0);
+  return head('Money check') + `<p class="muted" style="margin:0">Count what you really have and compare it with the records. If something is missing, save it as a small expense so everything adds up.</p><section class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">${rows}</section>
+  <section class="card"><h2 style="font-size:16px;margin-bottom:8px">Past checks</h2>${hist ? `<div class="tw"><table><thead><tr><th>Date</th><th>Pocket</th><th class="num">Records</th><th class="num">Counted</th><th class="num">Difference</th></tr></thead><tbody>${hist}</tbody></table></div>` : '<div class="muted">None yet.</div>'}</section>`;
+}
+function updateCheck(k) {
+  const el = document.getElementById('res_' + k); if (!el) return;
+  const raw = view.counted[k]; if (raw === '' || raw == null) { el.innerHTML = '<div class="muted">Enter your count to compare.</div>'; return; }
+  const d = parseAmt(raw) - balances()[k];
+  if (d === 0) el.innerHTML = `<div class="ok" style="font-size:22px;font-weight:900">MATCHES</div><button class="btn bsm" data-act="logcheck" data-v="${k}">Save this check</button>`;
+  else if (d < 0) el.innerHTML = `<div class="bad" style="font-size:22px;font-weight:900">${fmt(-d)} MISSING</div><div class="row"><button class="btn bs bsm" data-act="fixcheck" data-v="${k}">Save as small expenses</button><button class="btn bsm" data-act="remember" data-v="${k}">I remember what it was</button></div>`;
+  else el.innerHTML = `<div class="ok" style="font-size:22px;font-weight:900">${fmt(d)} EXTRA</div><button class="btn bs bsm" data-act="fixcheck" data-v="${k}">Save as extra money</button>`;
+}
+function bills() {
+  const m = view.month;
+  const rows = S.bills.map(b => `<tr><td>${esc(b.name)}</td><td class="num">${fmt(b.amount)}</td><td>${billPaid(b, m) ? '<span class="ok">Paid in ' + esc(monthLabel(m).split(' ')[0]) + '</span>' : '<span class="bad">Not paid</span>'}</td><td class="num">${billPaid(b, m) ? '' : `<button class="btn bsm bg" data-act="paybill" data-v="${b.id}">Pay now</button> `}<button class="btn bsm" data-act="delbill" data-v="${b.id}">Remove</button></td></tr>`).join('');
+  return head('Monthly bills') + `<section class="card"><p class="muted" style="margin-top:0">Only things that repeat every month. One-time payments (like a repair) are normal expenses with a reason.</p>${rows ? `<div class="tw"><table><thead><tr><th>Bill</th><th class="num">Usual amount</th><th>${esc(monthLabel(m))}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<div class="empty">No monthly bills yet.</div>'}
+  <div class="row" style="margin-top:14px"><input id="bn" placeholder="Name, e.g. Gym" style="flex:2 1 160px;width:auto"><input id="ba" inputmode="numeric" placeholder="Amount" style="flex:1 1 120px;width:auto"><button class="btn bg" data-act="addbill">Add bill</button></div></section>`;
+}
+function gSection() {
+  const st = { none: 'Not connected.', busy: 'Syncing…', ok: 'Connected. Every change saves to Google Drive about a second later' + (gLast ? ' (last sync ' + new Date(gLast).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ').' : '.'), ask: 'Needs you to sign in again. Tap Reconnect.' }[gState];
+  const file = location.protocol === 'file:';
+  return `<section class="card"><h2 style="font-size:16px">Sync with Google Drive (computer and phone)</h2>
+  <p class="muted">Saves your data in a file called ${GNAME} in your Google Drive. The app can only see that file, nothing else in your Drive. ${esc(st)} ${gMsg ? '<span class="' + (gState === 'ok' ? 'ok' : 'bad') + '">' + esc(gMsg) + '</span>' : ''}</p>
+  ${file ? '<p class="bad">You opened this from a file. Google sign-in only works when the app is opened from an https web address (see the steps below).</p>' : ''}
+  <label>Google Client ID<input id="gcid" value="${esc(G.clientId || '')}" placeholder="1234567890-abc123.apps.googleusercontent.com" autocomplete="off"></label>
+  <div class="row" style="margin-top:12px"><button class="btn bg" data-act="gconnect">${gState === 'none' ? 'Connect Google Drive' : (gState === 'ask' ? 'Reconnect' : 'Sync now')}</button>${gState !== 'none' ? '<button class="btn" data-act="gdisc">Disconnect</button>' : ''}</div>
+  <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">One-time setup (about 10 minutes)</summary>
+  <ol class="muted" style="line-height:1.7;padding-left:20px">
+  <li>Put this page on a free https address (for example GitHub Pages) and open the app from there. Your address: <b style="color:var(--text)">${esc(location.origin)}</b></li>
+  <li>Go to console.cloud.google.com and create a project.</li>
+  <li>APIs &amp; Services &gt; Library: enable <b>Google Drive API</b>.</li>
+  <li>APIs &amp; Services &gt; OAuth consent screen: choose External, fill in the app name and your email, and add your own Google account under <b>Test users</b>.</li>
+  <li>Credentials &gt; Create credentials &gt; OAuth client ID &gt; <b>Web application</b>. Under Authorized JavaScript origins add the address of this page, only the start (like https://yourname.github.io).</li>
+  <li>Copy the Client ID, paste it above, and tap Connect. If Google warns the app isn't verified, tap Advanced and continue.</li>
+  <li>On your phone, open the same web address, paste the same Client ID, and tap Connect.</li></ol></details></section>`;
+}
+function backup() {
+  const st = { none: 'Not linked.', ask: 'Linked file found. Tap Reconnect to allow saving again.', ok: 'Linked. Every change saves to the file automatically.', lost: 'Lost access to the linked file. Tap Reconnect.' }[fileState];
+  const o = S.opening;
+  return head('Backup & settings') + `
+  <section class="card"><h2 style="font-size:16px">Save a copy of your data</h2><p class="muted">Your data lives in this browser. Export a file to keep it safe or to move it to your phone, and import it there.</p>
+  <div class="row"><button class="btn bg" data-act="export">Export data</button><label class="btn" style="cursor:pointer;flex-direction:row;align-items:center;color:var(--text)">Import data<input type="file" id="imp" accept=".json,application/json" style="display:none"></label><button class="btn" data-act="csv">Export as CSV</button></div></section>
+  ${gSection()}
+  <section class="card"><h2 style="font-size:16px">Keep a file in OneDrive (Chrome or Edge on a computer only)</h2><p class="muted">Link a file inside your OneDrive folder. Every change is saved to it, and OneDrive syncs it. ${esc(st)}</p>
+  <div class="row"><button class="btn bs" data-act="link">Create and link a file</button><button class="btn" data-act="openlinked">Open an existing file</button>${(fileState === 'ask' || fileState === 'lost') ? '<button class="btn bg" data-act="reconnect">Reconnect</button>' : ''}</div></section>
+  <section class="card"><h2 style="font-size:16px;margin-bottom:10px">Salary</h2><div class="row"><label style="flex:1 1 180px">Monthly salary<input id="sal" inputmode="numeric" value="${S.salary.monthly.toLocaleString('en-US')}"></label><label style="flex:1 1 180px">Pay days of the month, separated by commas<input id="pd" value="${S.salary.paydays.join(', ')}"></label><button class="btn bs" data-act="savesal" style="align-self:flex-end">Save</button></div></section>
+  <section class="card"><h2 style="font-size:16px;margin-bottom:10px">Starting balances (before your first record, ${dayLabel(o.date)})</h2><div class="row">${Object.keys(POCKETS).map(k => `<label style="flex:1 1 150px">${POCKETS[k]}<input class="op" data-k="${k}" inputmode="numeric" value="${o[k].toLocaleString('en-US')}"></label>`).join('')}<button class="btn bs" data-act="saveopen" style="align-self:flex-end">Save</button></div></section>
+  <section class="card row sp"><div class="row"><button class="btn" data-act="theme">Switch to ${S.theme === 'light' ? 'dark' : 'light'} mode</button></div><button class="btn" data-act="reset" style="border-color:var(--r);color:var(--redtxt)">Erase everything</button></section>`;
+}
+
+/* ---------- modal ---------- */
+function openTx(type, pre = {}, editId = null) {
+  const base = { type, date: today(), amount: '', pocket: type === 'income' ? 'account' : 'wallet', to: 'savings', why: '', forWho: 'Me', forOther: '', incomeType: 'Salary' };
+  modal = { editId, d: { ...base, ...pre, type } };
+  renderModal();
+}
+function readForm() {
+  if (!modal) return;
+  const g = id => document.getElementById(id), d = modal.d;
+  if (g('f_amount')) d.amount = String(parseAmt(g('f_amount').value));
+  if (g('f_date')) d.date = g('f_date').value;
+  if (g('f_why')) d.why = g('f_why').value;
+  if (g('f_pocket')) d.pocket = g('f_pocket').value;
+  if (g('f_to')) d.to = g('f_to').value;
+  if (g('f_inc')) d.incomeType = g('f_inc').value;
+  if (g('f_other')) d.forOther = g('f_other').value;
+}
+function renderModal() {
+  const host = document.getElementById('modal');
+  if (!modal) { host.innerHTML = ''; return; }
+  const d = modal.d, t = d.type, opts = (sel) => Object.keys(POCKETS).map(k => `<option value="${k}" ${sel === k ? 'selected' : ''}>${POCKETS[k]}</option>`).join('');
+  const seg = ['expense', 'income', 'transfer'].map(k => `<button type="button" class="${t === k ? 'on' : ''}" data-act="mtype" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('');
+  const forChips = FORS.map(f => `<button type="button" class="chip ${d.forWho === f ? 'on' : ''}" data-act="mfor" data-v="${f}">${f}</button>`).join('');
+  host.innerHTML = `<div class="back" data-act="mclose-bg"><form class="modal" id="txForm" role="dialog" aria-label="Add movement">
+  <div class="seg">${seg}</div>
+  <label>Amount<input id="f_amount" inputmode="numeric" placeholder="$ 0" value="${parseAmt(d.amount) ? parseAmt(d.amount).toLocaleString('en-US') : ''}" style="font-size:28px;font-weight:900;min-height:64px"></label>
+  <label>Date<input type="date" id="f_date" value="${esc(d.date)}"></label>
+  ${t === 'income' ? `<label>Type<select id="f_inc">${['Salary', 'Bonification', 'Download', 'Other'].map(x => `<option ${d.incomeType === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label>Lands in<select id="f_pocket">${opts(d.pocket)}</select></label>` : ''}
+  ${t === 'expense' ? `<label>Paid from<select id="f_pocket">${opts(d.pocket)}</select></label>` : ''}
+  ${t === 'transfer' ? `<div class="row"><label style="flex:1 1 140px">From<select id="f_pocket">${opts(d.pocket)}</select></label><label style="flex:1 1 140px">To<select id="f_to">${opts(d.to)}</select></label></div><div class="muted">Moving your own money is not an expense.</div>` : ''}
+  <label>${t === 'expense' ? 'Why did you spend it?' : 'Note (optional)'}<textarea id="f_why" placeholder="${t === 'expense' ? 'Example: groceries for the house' : ''}">${esc(d.why)}</textarea></label>
+  ${t === 'expense' ? `<div class="muted">Who was it for?</div><div class="chips">${forChips}</div>${d.forWho === 'Something else' ? `<label>Who or what?<input id="f_other" value="${esc(d.forOther)}" placeholder="Example: a friend, a gift"></label>` : ''}` : ''}
+  <div class="row sp"><div class="row"><button class="btn bg" type="submit">Save</button><button class="btn" type="button" data-act="mclose">Cancel</button></div>${modal.editId ? '<button class="btn" type="button" data-act="mdel" style="color:var(--redtxt);border-color:var(--r)">Delete</button>' : ''}</div></form></div>`;
+  const a = document.getElementById('f_amount'); if (a && !d.amount) a.focus();
+}
+function submitTx() {
+  readForm();
+  const d = modal.d, amount = parseAmt(d.amount);
+  if (!amount) { toast('Enter an amount.'); return; }
+  if (d.type === 'transfer' && d.pocket === d.to) { toast('Choose two different pockets.'); return; }
+  const t = { id: modal.editId || uid(), date: d.date || today(), type: d.type, amount, pocket: d.pocket, why: d.why.trim() };
+  if (d.type === 'expense') { t.forWho = d.forWho; if (d.forWho === 'Something else') t.forOther = d.forOther.trim(); if (d.billId) t.billId = d.billId; }
+  if (d.type === 'income') t.incomeType = d.incomeType;
+  if (d.type === 'transfer') t.to = d.to;
+  if (modal.editId) { const i = S.tx.findIndex(x => x.id === modal.editId); const old = S.tx[i]; if (old.billId && t.type === 'expense') t.billId = old.billId; S.tx[i] = t; } else S.tx.push(t);
+  save(); modal = null; render(); toast('Saved.');
+}
+
+/* ---------- actions ---------- */
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2600); }
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function logCheck(k, extra) { S.checks.push({ date: today(), pocket: k, records: balances()[k] - (extra || 0), counted: parseAmt(view.counted[k]) }); }
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act, v = el.dataset.v;
+  if (act === 'mclose-bg') { if (e.target === el) { modal = null; renderModal(); } return; }
+  if (act === 'tab') { view.tab = v; render(); }
+  else if (act === 'mprev') { view.month = shiftMonth(view.month, -1); render(); }
+  else if (act === 'mnext') { view.month = shiftMonth(view.month, 1); render(); }
+  else if (act === 'new') openTx(v);
+  else if (act === 'edit') { const t = S.tx.find(x => x.id === v); openTx(t.type, { ...t, amount: String(t.amount) }, t.id); }
+  else if (act === 'mtype') { readForm(); modal.d.type = v; if (v === 'income' && modal.d.pocket === 'wallet') modal.d.pocket = 'account'; renderModal(); }
+  else if (act === 'mfor') { readForm(); modal.d.forWho = v; renderModal(); }
+  else if (act === 'mclose') { modal = null; renderModal(); }
+  else if (act === 'mdel') { if (confirm('Delete this movement?')) { S.tx = S.tx.filter(x => x.id !== modal.editId); save(); modal = null; render(); } }
+  else if (act === 'paypocket') { const a = document.getElementById('payAmt'); view.payAmt = a ? a.value : ''; view.payPocket = v; render(); }
+  else if (act === 'paid') {
+    const d = salaryDue(), amt = parseAmt(document.getElementById('payAmt').value); if (!amt) { toast('Enter the amount.'); return; }
+    S.tx.push({ id: uid(), date: today(), type: 'income', amount: amt, pocket: view.payPocket, incomeType: 'Salary', why: `Salary ${d.idx} of ${d.n}` }); save(); render(); toast('Salary logged.');
+  }
+  else if (act === 'ft') { view.ft = v; render(); }
+  else if (act === 'paybill') { const b = S.bills.find(x => x.id === v); openTx('expense', { why: b.name, amount: String(b.amount), billId: b.id, date: view.month === today().slice(0, 7) ? today() : view.month + '-01' }); }
+  else if (act === 'addbill') { const n = document.getElementById('bn').value.trim(), a = parseAmt(document.getElementById('ba').value); if (!n || !a) { toast('Add a name and an amount.'); return; } S.bills.push({ id: uid(), name: n, amount: a }); save(); render(); }
+  else if (act === 'delbill') { if (confirm('Remove this bill from the list? Past expenses stay.')) { S.bills = S.bills.filter(x => x.id !== v); save(); render(); } }
+  else if (act === 'logcheck') { logCheck(v); save(); render(); toast('Check saved.'); }
+  else if (act === 'fixcheck') {
+    const diff = parseAmt(view.counted[v]) - balances()[v];
+    if (diff < 0) S.tx.push({ id: uid(), date: today(), type: 'expense', amount: -diff, pocket: v, why: 'Small expenses I did not record (money check)', forWho: 'Me' });
+    else S.tx.push({ id: uid(), date: today(), type: 'income', amount: diff, pocket: v, incomeType: 'Other', why: 'Extra money found (money check)' });
+    S.checks.push({ date: today(), pocket: v, records: balances()[v] - diff, counted: parseAmt(view.counted[v]) }); save(); render(); toast('Done. Records now match.');
+  }
+  else if (act === 'remember') { const diff = balances()[v] - parseAmt(view.counted[v]); openTx('expense', { amount: String(diff), pocket: v }); }
+  else if (act === 'export') { download(`expense-reports-${today()}.json`, JSON.stringify(S, null, 2), 'application/json'); toast('Exported.'); }
+  else if (act === 'csv') {
+    const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+    const rows = [['Date', 'Type', 'Amount', 'Pocket', 'To', 'Why', 'For', 'Income type'].join(',')].concat([...S.tx].sort((a, b) => a.date.localeCompare(b.date)).map(t => [t.date, t.type, t.amount, t.pocket, t.to || '', q(t.why), q(forLabel(t)), t.incomeType || ''].join(',')));
+    download(`expense-reports-${today()}.csv`, rows.join('\n'), 'text/csv');
+  }
+  else if (act === 'gconnect') gConnect();
+  else if (act === 'gdisc') gDisconnect();
+  else if (act === 'link') linkFile();
+  else if (act === 'openlinked') openLinked();
+  else if (act === 'reconnect') reconnect(true);
+  else if (act === 'savesal') {
+    const days = document.getElementById('pd').value.split(',').map(x => parseInt(x, 10)).filter(x => x >= 1 && x <= 31), m = parseAmt(document.getElementById('sal').value);
+    if (!m || !days.length) { toast('Check the salary and the days.'); return; } S.salary = { monthly: m, paydays: days }; save(); render(); toast('Saved.');
+  }
+  else if (act === 'saveopen') { document.querySelectorAll('.op').forEach(i => S.opening[i.dataset.k] = parseAmt(i.value)); save(); render(); toast('Saved.'); }
+  else if (act === 'theme') { S.theme = S.theme === 'light' ? 'dark' : 'light'; save(); render(); }
+  else if (act === 'reset') { if (confirm('Erase ALL data in this browser? Export a copy first.') && confirm('Really erase everything?')) { S = { ...seed(), tx: [], checks: [], bills: [], opening: { wallet: 0, account: 0, savings: 0, date: today() } }; save(); render(); } }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'f_amount' || t.id === 'payAmt' || t.id === 'ba' || t.id === 'sal' || t.classList.contains('op')) { const p = t.selectionStart, l = t.value.length, n = parseAmt(t.value); t.value = n ? n.toLocaleString('en-US') : ''; const np = Math.max(0, p + (t.value.length - l)); try { t.setSelectionRange(np, np); } catch (x) { } }
+  if (t.classList.contains('cin')) { const n = parseAmt(t.value); t.value = n ? n.toLocaleString('en-US') : ''; view.counted[t.dataset.k] = n ? String(n) : ''; updateCheck(t.dataset.k); }
+  if (t.id === 'q') { view.q = t.value; const pos = t.selectionStart; render(); const q = document.getElementById('q'); q.focus(); q.setSelectionRange(pos, pos); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'imp') {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(txt => { const d = JSON.parse(txt); if (!d || !Array.isArray(d.tx)) throw 0; if (confirm('Replace the data in this browser with the file?')) { S = d; save(); render(); toast('Imported.'); } }).catch(() => toast('That file is not an Expense Reports backup.'));
+    e.target.value = '';
+  }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'txForm') { e.preventDefault(); submitTx(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal) { modal = null; renderModal(); } });
+if (!localStorage.getItem(KEY)) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+render(); initFile();
+</script>
+</body>
+</html>
