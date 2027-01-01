@@ -2707,7 +2707,7 @@ tr.nwlive td:first-child{border-left:5px solid #f97316}
     $('cs-lbl').textContent = state === 'ok' ? 'Saved' + (last ? ' · ' + fmt(last) : '') : state === 'sync' ? 'Saving…' : state === 'err' ? 'Tap to fix' : (get(K_ON) ? 'Reconnect' : 'Cloud save');
     if (pan.style.display !== 'block') return;
     var on = !!get(K_ON), need = !cid();
-    pan.innerHTML = '<h4>☁ Cloud save · ' + CFG.app + '</h4>' +
+    pan.innerHTML = '<h4>☁ Cloud save · ' + CFG.app + ' <span style="opacity:.5;font-weight:600">v2</span></h4>' +
       '<p>' + (state === 'ok' ? 'Your data is saved to your Google Drive. Open this app on any device, connect once, and it loads the same.' : state === 'err' ? (msg || 'Something went wrong.') : state === 'sync' ? 'Working…' : 'Connect your Google Drive so this app is saved and opens the same on your phone and computer.') + '</p>' +
       '<label>Google Client ID (the same one your expense report uses)</label><input type="text" id="cs-cid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + cid().replace(/"/g, '') + '">' +
       '<div class="row"><button class="main" id="cs-go">' + (on ? 'Sync now' : 'Connect Google Drive') + '</button>' + (on ? '<button id="cs-off">Disconnect</button>' : '') + '<button id="cs-exp">Export backup</button><button id="cs-imp">Import backup</button></div>' +
