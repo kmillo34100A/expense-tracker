@@ -2665,5 +2665,125 @@ tr.nwlive td:first-child{border-left:5px solid #f97316}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<script>
+/* ===== CLOUD SAVE (Google Drive) — saves this app's data to your own Drive so it opens the same on every device ===== */
+(function(){
+  var CFG = {app:'TradeDesk',file:'tradedesk-data.json',match:function(k){return k==='tradedesk_state';}};
+  var CLIENT_ID = '';   /* optional: paste your Google OAuth Client ID here between the quotes (the same one your expense report uses) */
+  var SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+  var LS = window.localStorage, origSet = Storage.prototype.setItem, origGet = Storage.prototype.getItem;
+  var K_AT = 'cloudsync_at_' + CFG.app, K_BASE = 'cloudsync_base_' + CFG.app, K_ON = 'cloudsync_on', K_CID = 'cloudsync_cid', K_BAK = 'cloudsync_backup_' + CFG.app, K_LAST = 'cloudsync_last_' + CFG.app;
+  var token = null, tokenExp = 0, tc = null, ready = false, timer = null, busy = false, state = 'off', msg = '';
+  function get(k) { try { return origGet.call(LS, k); } catch (e) { return null; } }
+  function set(k, v) { try { origSet.call(LS, k, v); } catch (e) {} }
+  function cid() { return CLIENT_ID || get(K_CID) || ''; }
+  function collect() { var o = {}; for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (CFG.match(k)) o[k] = get(k); } return o; }
+  function hasData() { return Object.keys(collect()).length > 0; }
+
+  // mark local changes (only when the value really changed)
+  Storage.prototype.setItem = function (k, v) {
+    var changed = false;
+    if (this === LS && CFG.match(k)) { try { changed = origGet.call(LS, k) !== String(v); } catch (e) {} }
+    origSet.call(this, k, v);
+    if (changed) { set(K_AT, String(Date.now())); if (ready) schedule(); }
+  };
+
+  /* ---------- UI ---------- */
+  var css = document.createElement('style');
+  css.textContent = '#cs-bar{position:fixed;left:12px;bottom:12px;z-index:9990;display:flex;gap:8px;font-family:Inter,system-ui,sans-serif}#cs-bar a,#cs-bar button{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;color:#e6ecff;text-decoration:none;cursor:pointer;background:rgba(12,18,48,.82);border:1px solid rgba(140,160,255,.35);backdrop-filter:blur(10px);box-shadow:0 6px 24px -8px #000}#cs-bar i{width:9px;height:9px;border-radius:50%;background:#64748b}#cs-bar .ok i{background:#34d399;box-shadow:0 0 8px #34d399}#cs-bar .sync i{background:#60a5fa;animation:csb .8s infinite}#cs-bar .err i{background:#fb7185;box-shadow:0 0 8px #fb7185}@keyframes csb{50%{opacity:.3}}' +
+    '#cs-pan{position:fixed;left:12px;bottom:62px;z-index:9991;width:min(340px,calc(100vw - 24px));padding:18px;border-radius:20px;color:#e6ecff;font:13px/1.45 Inter,system-ui,sans-serif;background:linear-gradient(160deg,rgba(30,40,90,.96),rgba(12,16,40,.97));border:1px solid rgba(140,160,255,.4);box-shadow:0 20px 60px -10px #000;display:none}#cs-pan h4{font-size:15px;font-weight:900;margin-bottom:4px}#cs-pan p{opacity:.8;margin:4px 0 10px}#cs-pan input[type=text]{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(140,160,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:12px;margin:4px 0 10px}#cs-pan .row{display:flex;flex-wrap:wrap;gap:8px}#cs-pan button{padding:9px 13px;border-radius:12px;font-weight:800;font-size:12px;color:#fff;background:rgba(99,120,255,.25);border:1px solid rgba(140,160,255,.4);cursor:pointer}#cs-pan button.main{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-color:transparent}#cs-pan small{display:block;opacity:.6;margin-top:10px}';
+  document.head.appendChild(css);
+  var bar = document.createElement('div'); bar.id = 'cs-bar';
+  bar.innerHTML = '<a href="index.html" title="Back to the home page">⌂ Home</a><button id="cs-btn"><i></i><span id="cs-lbl">Cloud save</span></button>';
+  var pan = document.createElement('div'); pan.id = 'cs-pan';
+  function mount() { document.body.appendChild(bar); document.body.appendChild(pan); $('cs-btn').onclick = function () { pan.style.display = pan.style.display === 'block' ? 'none' : 'block'; render(); }; render(); }
+  function $(i) { return document.getElementById(i); }
+  function fmt(t) { try { return new Date(+t).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+  function setState(s, m) { state = s; msg = m || ''; render(); }
+  function render() {
+    var b = $('cs-btn'); if (!b) return;
+    b.className = state === 'ok' ? 'ok' : state === 'sync' ? 'sync' : state === 'err' ? 'err' : '';
+    var last = get(K_LAST);
+    $('cs-lbl').textContent = state === 'ok' ? 'Saved' + (last ? ' · ' + fmt(last) : '') : state === 'sync' ? 'Saving…' : state === 'err' ? 'Tap to fix' : (get(K_ON) ? 'Reconnect' : 'Cloud save');
+    if (pan.style.display !== 'block') return;
+    var on = !!get(K_ON), need = !cid();
+    pan.innerHTML = '<h4>☁ Cloud save · ' + CFG.app + '</h4>' +
+      '<p>' + (state === 'ok' ? 'Your data is saved to your Google Drive. Open this app on any device, connect once, and it loads the same.' : state === 'err' ? (msg || 'Something went wrong.') : state === 'sync' ? 'Working…' : 'Connect your Google Drive so this app is saved and opens the same on your phone and computer.') + '</p>' +
+      (need ? '<label>Google Client ID (the same one your expense report uses)</label><input type="text" id="cs-cid" placeholder="123456-abc.apps.googleusercontent.com">' : '') +
+      '<div class="row"><button class="main" id="cs-go">' + (on ? 'Sync now' : 'Connect Google Drive') + '</button>' + (on ? '<button id="cs-off">Disconnect</button>' : '') + '<button id="cs-exp">Export backup</button><button id="cs-imp">Import backup</button></div>' +
+      '<input type="file" id="cs-file" accept=".json,application/json" style="display:none"><small>Saved in a private hidden folder of your own Drive. Only this app can see it.</small>';
+    $('cs-go').onclick = function () { var c = $('cs-cid'); if (c && c.value.trim()) set(K_CID, c.value.trim()); connect(true); };
+    if ($('cs-off')) $('cs-off').onclick = function () { LS.removeItem(K_ON); token = null; state = 'off'; render(); };
+    $('cs-exp').onclick = exportBackup; $('cs-imp').onclick = function () { $('cs-file').click(); };
+    $('cs-file').onchange = importBackup;
+  }
+  function exportBackup() {
+    var blob = new Blob([JSON.stringify({ app: CFG.app, savedAt: Date.now(), data: collect() })], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = CFG.app + '-backup-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function importBackup(e) {
+    var f = e.target.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function () { try { var o = JSON.parse(r.result); if (o.app !== CFG.app || !o.data) throw 0; if (!confirm('Replace this app\'s data on this device with the backup?')) return; set(K_BAK, JSON.stringify(collect())); Object.keys(o.data).forEach(function (k) { if (CFG.match(k)) set(k, o.data[k]); }); set(K_AT, String(Date.now())); location.reload(); } catch (x) { alert('That file is not a ' + CFG.app + ' backup.'); } };
+    r.readAsText(f);
+  }
+
+  /* ---------- Google + Drive ---------- */
+  function loadGIS() { return new Promise(function (res, rej) { if (window.google && google.accounts && google.accounts.oauth2) return res(); var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = res; s.onerror = function () { rej(new Error('Could not reach Google. Check your internet.')); }; document.head.appendChild(s); }); }
+  function getToken(interactive) {
+    return new Promise(function (res, rej) {
+      if (token && Date.now() < tokenExp - 60000) return res(token);
+      loadGIS().then(function () {
+        if (!cid()) return rej(new Error('Paste your Google Client ID first.'));
+        tc = google.accounts.oauth2.initTokenClient({ client_id: cid(), scope: SCOPE, callback: function (r) { if (r.error) return rej(new Error(r.error === 'popup_closed' ? 'Sign-in was closed.' : 'Google said: ' + r.error)); token = r.access_token; tokenExp = Date.now() + (r.expires_in || 3600) * 1000; res(token); }, error_callback: function (e) { rej(new Error('Google sign-in did not open (' + (e && e.type || 'blocked') + '). Tap Sync again.')); } });
+        tc.requestAccessToken({ prompt: interactive && !get(K_ON) ? 'consent' : '' });
+      }, rej);
+    });
+  }
+  function api(path, opt) { opt = opt || {}; opt.headers = Object.assign({ Authorization: 'Bearer ' + token }, opt.headers || {}); return fetch(path, opt).then(function (r) { if (!r.ok) { var e = new Error('Drive ' + r.status); e.status = r.status; throw e; } return r; }); }
+  var fileId = null;
+  function findFile() { return api('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=' + encodeURIComponent("name='" + CFG.file + "'") + '&fields=files(id)').then(function (r) { return r.json(); }).then(function (j) { fileId = j.files && j.files[0] ? j.files[0].id : null; return fileId; }); }
+  function readRemote() { return findFile().then(function (id) { return id ? api('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media').then(function (r) { return r.json(); }) : null; }); }
+  function writeRemote(obj) {
+    var body = JSON.stringify(obj);
+    if (fileId) return api('https://www.googleapis.com/upload/drive/v3/files/' + fileId + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: body });
+    var b = '-----csb', meta = JSON.stringify({ name: CFG.file, parents: ['appDataFolder'] });
+    return api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: '--' + b + '\r\nContent-Type: application/json\r\n\r\n' + meta + '\r\n--' + b + '\r\nContent-Type: application/json\r\n\r\n' + body + '\r\n--' + b + '--' }).then(function (r) { return r.json(); }).then(function (j) { fileId = j.id; });
+  }
+  function push() { var at = +get(K_AT) || Date.now(); return writeRemote({ app: CFG.app, savedAt: at, data: collect() }).then(function () { set(K_BASE, String(at)); set(K_LAST, String(Date.now())); }); }
+  function applyRemote(rem) { set(K_BAK, JSON.stringify(collect())); Object.keys(rem.data || {}).forEach(function (k) { if (CFG.match(k)) set(k, rem.data[k]); }); set(K_AT, String(rem.savedAt)); set(K_BASE, String(rem.savedAt)); set(K_LAST, String(Date.now())); location.reload(); }
+
+  function reconcile() {
+    return readRemote().then(function (rem) {
+      var at = +get(K_AT) || 0, base = +get(K_BASE) || 0, dirty = at > base;
+      if (!rem || !rem.data || !Object.keys(rem.data).length) { return hasData() ? push() : null; }
+      var rAt = +rem.savedAt || 0;
+      if (rAt === base && !dirty) return set(K_LAST, String(Date.now()));          // already in sync
+      if (!base && hasData()) {                                                    // first time on this device, both sides have data
+        if (confirm('Your Drive already has saved ' + CFG.app + ' data (from ' + fmt(rAt) + ').\n\nOK = load the Drive data here (recommended; this device\'s data is kept as a backup).\nCancel = keep THIS device\'s data and replace the Drive copy.')) return applyRemote(rem);
+        at = Date.now(); set(K_AT, String(at)); return push();
+      }
+      if (rAt > base && dirty) {                                                   // both changed
+        if (confirm('This device and your Drive both changed ' + CFG.app + ' since the last sync.\n\nOK = keep the NEWER one (' + (rAt > at ? 'Drive' : 'this device') + ').\nCancel = do nothing for now.')) return rAt > at ? applyRemote(rem) : push();
+        return null;
+      }
+      if (rAt > base) return applyRemote(rem);                                     // Drive is newer
+      return dirty ? push() : null;                                                // this device is newer
+    });
+  }
+  function connect(interactive) {
+    if (busy) return; busy = true; setState('sync');
+    return getToken(interactive).then(function () { set(K_ON, '1'); return reconcile(); }).then(function () { ready = true; setState('ok'); })
+      .catch(function (e) { ready = true; if (e.status === 401) token = null; setState('err', e.message || 'Could not sync.'); }).then(function () { busy = false; });
+  }
+  function schedule() { if (!get(K_ON) || !token) return; clearTimeout(timer); timer = setTimeout(function () { if (busy) return schedule(); busy = true; setState('sync'); getToken(false).then(push).then(function () { setState('ok'); }).catch(function (e) { if (e.status === 401) token = null; setState('err', 'Tap Sync now to save (' + (e.message || 'error') + ').'); }).then(function () { busy = false; }); }, 3500); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && get(K_ON) && token && !busy) connect(false); });
+  window.addEventListener('pagehide', function () { /* unsaved changes are flushed by the timer on next open */ });
+
+  function start() { mount(); ready = !get(K_ON); if (get(K_ON) && cid()) { state = 'off'; render(); connect(false); } else { ready = true; } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.__cloudSync = { connect: connect, collect: collect };
+})();
+
+</script>
 </body>
 </html>
