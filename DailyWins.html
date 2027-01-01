@@ -2050,10 +2050,10 @@ window.__dw={dailyQuizPrompt,minsOf,scaleParts,excusedMiss,winFails,showMiss,get
     var on = !!get(K_ON), need = !cid();
     pan.innerHTML = '<h4>☁ Cloud save · ' + CFG.app + '</h4>' +
       '<p>' + (state === 'ok' ? 'Your data is saved to your Google Drive. Open this app on any device, connect once, and it loads the same.' : state === 'err' ? (msg || 'Something went wrong.') : state === 'sync' ? 'Working…' : 'Connect your Google Drive so this app is saved and opens the same on your phone and computer.') + '</p>' +
-      (need ? '<label>Google Client ID (the same one your expense report uses)</label><input type="text" id="cs-cid" placeholder="123456-abc.apps.googleusercontent.com">' : '') +
+      '<label>Google Client ID (the same one your expense report uses)</label><input type="text" id="cs-cid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + cid().replace(/"/g, '') + '">' +
       '<div class="row"><button class="main" id="cs-go">' + (on ? 'Sync now' : 'Connect Google Drive') + '</button>' + (on ? '<button id="cs-off">Disconnect</button>' : '') + '<button id="cs-exp">Export backup</button><button id="cs-imp">Import backup</button></div>' +
       '<input type="file" id="cs-file" accept=".json,application/json" style="display:none"><small>Saved in a private hidden folder of your own Drive. Only this app can see it.</small>';
-    $('cs-go').onclick = function () { var c = $('cs-cid'); if (c && c.value.trim()) set(K_CID, c.value.trim()); connect(true); };
+    $('cs-go').onclick = function () { var c = $('cs-cid'), v = c ? c.value.replace(/[\s"']/g, '') : ''; if (v && v !== cid()) { set(K_CID, v); token = null; tokenExp = 0; LS.removeItem(K_ON); } busy = false; connect(true); };
     if ($('cs-off')) $('cs-off').onclick = function () { LS.removeItem(K_ON); token = null; state = 'off'; render(); };
     $('cs-exp').onclick = exportBackup; $('cs-imp').onclick = function () { $('cs-file').click(); };
     $('cs-file').onchange = importBackup;
