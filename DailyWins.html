@@ -434,7 +434,82 @@ body::after{animation:gridmove 40s linear infinite}
 @media(max-width:899px){.intro p{max-width:none}.intro svg.wave{width:100%;height:34%;opacity:.3}}
 a.btn{text-decoration:none;color:var(--text);display:inline-flex;align-items:center}
 .intro svg.wave,.ehead .eh1 svg.wave{-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
-</style></head>
+label.holopt{opacity:.75;outline:1px dashed rgba(255,255,255,.35);outline-offset:-1px}label.holopt:hover{opacity:1}
+
+/* ===== editorial glass: rings, floating week cards, reading hero ===== */
+.serif{font-family:'Instrument Serif','Playfair Display',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
+.serif i{font-style:italic}
+.rg{position:relative;flex:none;display:grid;place-items:center}.rg svg{position:absolute;inset:0;overflow:visible}
+.rgp{stroke-dashoffset:var(--o);animation:rgdraw 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rgdraw{from{stroke-dashoffset:var(--c)}}
+.rgin{position:relative;text-align:center;line-height:1.05}
+.orbit{position:absolute;inset:-8px;border-radius:50%;animation:orb 7s linear infinite;pointer-events:none}
+.orbit::after{content:'';position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px var(--oc,#8ec5ff)}
+@keyframes orb{to{transform:rotate(360deg)}}
+/* course map */
+.mhero{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:22px 24px;margin:6px 0 10px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14)}
+.mhero::before{content:'';position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 72px rgba(255,255,255,.02)}
+.mhero h3{font-size:clamp(28px,4.4vw,44px);line-height:1}.mhero .mhsub{color:var(--muted);margin-top:8px;font-size:13px;max-width:440px}
+.mchips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mchips span{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:600}.mchips b{font-size:14px}
+.ph2{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:30px 2px 14px}.ph-eye{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}.ph-t{font-size:clamp(24px,3.4vw,34px);line-height:1.05;margin-top:2px}
+.wgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.wc2{position:relative;padding:14px 14px 12px;border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);box-shadow:0 14px 30px -18px #000,inset 0 1px 0 rgba(255,255,255,.18);transform:rotate(var(--rot,0deg));animation:wcin .7s cubic-bezier(.2,1.1,.3,1) both;animation-delay:calc(var(--i)*45ms);transition:transform .35s,box-shadow .35s,border-color .35s}
+@keyframes wcin{from{opacity:0;transform:translateY(26px) rotate(calc(var(--rot,0deg)*3)) scale(.9)}}
+.wc2:hover{transform:rotate(0) translateY(-6px) scale(1.03);border-color:rgba(255,255,255,.35);box-shadow:0 24px 40px -16px var(--g1,#3b82f6)}
+.wc2 .wtop{display:flex;justify-content:space-between;align-items:flex-start}.wc2 .wn{font-size:38px;line-height:.9;font-style:italic;background:linear-gradient(160deg,#fff,var(--g1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wc2 .wk{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px;font-weight:700}.wc2 .wt{font-size:12.5px;line-height:1.3;margin:4px 0 10px;min-height:32px;color:var(--text)}
+.wc2 .dots{display:flex;gap:6px}.wc2 .ld{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);transition:transform .2s}
+.wc2 .ld:not(.lock):hover{transform:scale(1.35)}.wc2 .ld.done{background:var(--g1);border-color:var(--g1);box-shadow:0 0 9px var(--g1)}.wc2 .ld.warn{background:var(--gold);border-color:var(--gold)}
+.wc2 .ld.cur{border-color:#fff;box-shadow:0 0 0 2px var(--g1),0 0 12px var(--g1);animation:curp 1.6s ease-in-out infinite}.wc2 .ld.view{outline:2px solid var(--blue);outline-offset:2px}
+@keyframes curp{50%{transform:scale(1.3)}}
+.wc2.lock{opacity:.5;filter:saturate(.6)}
+.wc2.now{border-color:var(--g1);box-shadow:0 0 0 1px var(--g1),0 22px 48px -14px var(--g1);transform:rotate(0) scale(1.04)}
+.wc2.now::after{content:'YOU ARE HERE';position:absolute;top:-9px;left:14px;font-size:8.5px;font-weight:800;letter-spacing:.16em;padding:3px 9px;border-radius:999px;background:var(--g1);color:#04101f}
+.wc2.full{border-color:rgba(253,224,71,.45)}.wc2.full .wn{background:linear-gradient(160deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text}
+.wc2 .spark{position:absolute;right:12px;bottom:10px;color:#fde68a;font-size:16px;animation:spk 2.4s ease-in-out infinite}@keyframes spk{50%{transform:scale(1.3) rotate(20deg);opacity:.6}}
+/* reading hero */
+.rdh{position:relative;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:26px;margin:14px 0;border-radius:30px;overflow:hidden;background:radial-gradient(120% 120% at 0% 0%,rgba(99,102,241,.22),transparent 60%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.15)}
+.rdh::before{content:'';position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 40px rgba(255,255,255,.02),0 0 0 84px rgba(255,255,255,.015)}
+.rdh .bigrg .rgin{font-size:56px}.rdh .bigrg .rgin small{display:block;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.rdh .bigrg .cvr{position:absolute;inset:auto;width:64px;height:88px;right:-20px;top:-8px;transform:rotate(8deg);border-radius:8px;overflow:hidden;box-shadow:0 14px 26px -8px #000;animation:cvf 5s ease-in-out infinite}
+@keyframes cvf{50%{transform:rotate(4deg) translateY(-8px)}}
+.rdh h2{font-size:clamp(26px,3.6vw,40px);line-height:1.02}.rdh .by{color:var(--muted);font-size:13px;margin-top:6px}
+.rsm{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}.rsm>div{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.rsm .rgin{font:800 12px Inter,system-ui,sans-serif}.rsm b{display:block;font-size:15px}.rsm span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.months{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;padding:6px 2px 4px;margin-top:4px}
+.mo{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;opacity:.85;transition:transform .25s,opacity .25s}.mo:hover{transform:translateY(-5px);opacity:1}.mo.on{opacity:1;transform:translateY(-3px)}
+.mo.on .rg{filter:drop-shadow(0 0 10px var(--g1,#a78bfa))}.mo small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}.mo.on small{color:#fff}
+.mo .rgin{font:800 10px Inter,system-ui,sans-serif}
+@media(max-width:700px){.rdh{grid-template-columns:1fr;justify-items:center;text-align:center}.rsm{justify-content:center}.rdh .bigrg .cvr{right:-14px;top:-12px;width:54px;height:74px}}
+label.lnk>span::after{content:' · auto';font-size:9px;letter-spacing:.08em;opacity:.55;text-transform:uppercase}
+
+.cfx{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+.cfx i{position:absolute;width:8px;height:8px;border-radius:2px;will-change:transform,opacity}
+.cfr{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid;pointer-events:none;z-index:9998;animation:cfr .7s ease-out forwards}
+@keyframes cfr{to{transform:scale(4.5);opacity:0}}
+.bigwin{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,rgba(34,211,238,.22),rgba(5,8,22,.92) 70%);backdrop-filter:blur(8px);animation:bwin .35s ease both;cursor:pointer}
+.bigwin.out{animation:bwout .45s ease forwards}
+@keyframes bwin{from{opacity:0}to{opacity:1}}@keyframes bwout{to{opacity:0}}
+.bwc{text-align:center;color:#fff;animation:bwpop .7s cubic-bezier(.2,1.5,.4,1) both;padding:20px}
+@keyframes bwpop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.bwc svg{width:190px;height:190px;filter:drop-shadow(0 0 28px rgba(34,211,238,.7))}
+.bwc svg circle.bwr{stroke-dasharray:502;stroke-dashoffset:502;animation:bwdraw .9s .2s ease forwards}
+.bwc svg path{stroke-dasharray:90;stroke-dashoffset:90;animation:bwdraw .5s .9s ease forwards}
+@keyframes bwdraw{to{stroke-dashoffset:0}}
+.bwc h2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(38px,9vw,64px);margin:8px 0 4px;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f6a96b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bwc p{margin:0;color:#c9d4ff;font-size:16px}.bwc small{display:block;margin-top:18px;opacity:.5;font-size:12px}
+.pcbar{margin:12px 0 4px}.pcrow{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.pcrow .tr{height:12px;border-radius:9px;background:rgba(120,140,255,.14);overflow:hidden}.pcrow .fl{height:100%;border-radius:9px;width:0;animation:pcg 1s .1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pcg{to{width:var(--w)}}.pcrow b{text-align:right}
+.leak{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.3);font-size:13px}
+@media(prefers-reduced-motion:reduce){.cfx,.cfr{display:none}}
+.moon{position:relative;width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,#facc15 60%,#f59e0b);box-shadow:0 0 60px rgba(250,204,21,.55);animation:moonr 1s cubic-bezier(.2,1.3,.4,1) both}
+.moon i{position:absolute;inset:0;border-radius:50%;background:#0a1030;transform:translateX(-50%) scale(1.05);animation:moons 1.2s .3s ease forwards;opacity:.0}
+.moon b{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:tw 1.4s infinite alternate}
+.moon b:nth-of-type(1){left:-40px;top:10px}.moon b:nth-of-type(2){right:-50px;top:60px;animation-delay:.4s}.moon b:nth-of-type(3){left:10px;bottom:-30px;animation-delay:.8s}
+@keyframes moonr{from{transform:translateY(120px) scale(.3);opacity:0}to{transform:none;opacity:1}}@keyframes moons{to{opacity:0}}@keyframes tw{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+</head>
 <body><div class="aurora a1"></div><div class="aurora a2"></div><nav id="side"><div class="sd-brand"><i class="tdlogo" style="width:32px;height:32px"><svg viewBox="0 0 32 32"><path d="M8.5 17.2l5.4 5.4L24 10.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 2.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#fde68a"/></svg></i>Daily Wins</div><div class="sd-lbl">Menu</div><button id="tabT" class="sd-item on" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8.5 15.5l2.3 2.3L15.5 13"/></svg><span>Tracker</span></button><button id="tabE" class="sd-item" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg><span>English</span></button><button id="tabR" class="sd-item" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5z"/><path d="M4 21.5V5.5M9 8h7"/></svg><span>Reading</span></button><button id="tabV" class="sd-item" type="button"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Review</span></button><div class="sd-foot">Consistency over intensity.<br>Your data stays in this browser.</div></nav><div class="wrap">
 <header><div class="brand"><div class="tdlogo" style="width:42px;height:42px"><svg viewBox="0 0 32 32"><path d="M8.5 17.2l5.4 5.4L24 10.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 2.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#fde68a"/></svg></div><div><strong>DAILY WINS</strong><small>YOUR DAILY STANDARD</small></div></div><div class="htag">Consistency over intensity</div><div class="hud"><i class="led"></i>System online</div></header>
 
@@ -1172,7 +1247,11 @@ function planFor(y,m){const k=mkey(y,m);if(plans[k])return plans[k];const diff=m
 let ED={},EC={};
 function engDates(){const s={};EC={};Object.values(eng.done).forEach(v=>{if(v.date){s[v.date]=1;EC[v.date]=(EC[v.date]||0)+1}});(eng.legacy||[]).forEach(d=>{s[d]=1;EC[d]=EC[d]||1});return s}
 ED=engDates();
-const eligible=(w,date)=>(!w.from||ymd(date)>=w.from)&&(w.type==='reading'?readEligible(date):w.days.includes(date.getDay())&&!(w.holidays&&isHol(ymd(date))));
+const eligBase=(w,date)=>(!w.from||ymd(date)>=w.from)&&(w.type==='reading'?readEligible(date):w.days.includes(date.getDay())&&!(w.holidays&&isHol(ymd(date))));
+/* a win that is closed on holidays can still be ticked by hand when you did it anyway; then it counts as done that day */
+const holOpen=(w,date)=>!!(w.holidays&&isHol(ymd(date))&&w.type!=='english'&&w.type!=='reading'&&w.days.includes(date.getDay())&&(!w.from||ymd(date)>=w.from));
+const holDone=(w,date)=>holOpen(w,date)&&!!(data[ymd(date)]||{})[w.id];
+const eligible=(w,date)=>eligBase(w,date)||holDone(w,date);
 /* A missed Sunday-to-Thursday lesson is covered when extra lessons were done in the same Sunday-to-Saturday week (Friday and Saturday are catch-up days). Only past days can be covered. */
 function engCovered(date,from){const dow=date.getDay();if(dow>4||date>=today0())return false;
  const ws=new Date(date);ws.setDate(ws.getDate()-dow);let sur=0;const missed=[];
@@ -1337,13 +1416,13 @@ function render(){const {y,m}=months[idx],first=new Date(y,m,1),num=new Date(y,m
    plan.wins.forEach(w=>{const ok=eligible(w,date),checked=isChecked(w,date,entry);
     if(ok&&w.target){if(checked)wk[w.id].s++}
     else if(ok){totals[w.id][1]++;total++;dt++;if(checked){totals[w.id][0]++;done++;dd++}}
-    const l=document.createElement('label');let cls='check cw'+(ok?'':' disabled')+(w.type==='english'?' auto':'');
+    const l=document.createElement('label');let cls='check cw'+(ok?'':' disabled')+(w.type==='english'?' auto':'')+(w.type==='english'||w.type==='reading'?' lnk':'');
     if(ok&&!checked&&date<t0&&!w.target){const rs=reasons[k]&&reasons[k][w.id];if(rs)cls+=rs.type==='r'?' miss-r':' miss-u'}
-    l.className=cls;l.style.setProperty('--c',w.color);
-    const input=document.createElement('input');input.type='checkbox';input.checked=checked;input.disabled=!ok||w.type==='english'||(w.type==='reading'&&date>t0);
-    if(w.type==='english')l.title='Checked automatically when you finish an English lesson that day';else if(w.type==='reading'){const st=rdState(k.slice(0,7));l.title=!ok?(st&&st.finish?'You finished the book on '+st.finish:'No book assigned'):date>t0?'Log pages when the day comes':checked?'Pages read: '+rd.log[k].from+' to '+rd.log[k].to:'Tap to log the pages you read'}else if(!ok&&w.holidays&&isHol(k))l.title='Closed: '+HOLN[k];
+    const ho=!ok&&holOpen(w,date)&&date<=t0;if(ho)cls=cls.replace(' disabled','')+' holopt';l.className=cls;l.style.setProperty('--c',w.color);
+    const input=document.createElement('input');input.type='checkbox';input.checked=checked;input.disabled=(!ok&&!ho)||w.type==='english'||(w.type==='reading'&&date>t0);
+    if(w.type==='english')l.title='Checked automatically when you finish an English lesson that day';else if(w.type==='reading'){const st=rdState(k.slice(0,7));l.title=!ok?(st&&st.finish?'You finished the book on '+st.finish:'No book assigned'):date>t0?'Log pages when the day comes':checked?'Pages read: '+rd.log[k].from+' to '+rd.log[k].to:'Tap to log the pages you read'}else if(ho)l.title='Holiday ('+HOLN[k]+'): closed, but tap it if you did it anyway';else if(!ok&&w.holidays&&isHol(k))l.title='Closed: '+HOLN[k];
     if(w.type==='reading')input.addEventListener('click',e=>{e.preventDefault();if(ok&&date<=t0)openReadLog(date)});
-    input.addEventListener('change',()=>{if(w.type==='reading')return;if(!data[k])data[k]={};data[k][w.id]=input.checked;saveAll();render();renderHero()});
+    input.addEventListener('change',()=>{if(w.type==='reading')return;if(!data[k])data[k]={};data[k][w.id]=input.checked;const bx=input.getBoundingClientRect();saveAll();render();renderHero();if(input.checked){const st=dayStat(date);celebrate(bx.left+bx.width/2,bx.top+bx.height/2,w.color,st[1]>0&&st[0]===st[1]&&ymd(date)===ymd(today0()))}});
     const s=document.createElement('span');s.textContent=w.name;l.append(input,s);list.append(l)});
    if(dd===dt&&dt)perfect++;if(dd)recorded++;cell.append(list);host.append(cell)}
   plan.wins.forEach(w=>{if(!w.target)return;for(let d=1;d<=num;d++){const mon=new Date(y,m,d);if(mon.getDay()!==1)continue;const end=new Date(mon);end.setDate(end.getDate()+6);if(end>=t0)continue;const inf=weekInfo(w,mon);if(inf.need>0){wk[w.id].ended++;if(inf.got>=inf.need)wk[w.id].met++}}});
@@ -1501,10 +1580,13 @@ function rdRender(){const t=today0(),cur=ymd(t).slice(0,7);if(!rdView)rdView=(cu
  const monthOpts=rd.plan.map(en=>`<option value="${en.m}"${en.m===rdView?' selected':''}>${rdMonthName(en.m)}: ${esc(BOOKS_DEF[en.id].t)}</option>`).join('');
  let h=`<section class="ehead"><div class="eh1 card"><div class="eyebrow">Reading · ${rdMonthName(rdView)} 2027</div><h1>${esc(st.def.t)}</h1><p>${esc(st.def.a)} · pages ${st.s} to ${st.e} of a ${st.def.pdf}-page PDF · ${st.target} pages a day</p></div>
  <div class="card timer"><label class="sub" style="display:flex;flex-direction:column;gap:6px;width:100%">Choose a month<select id="rdMonth" class="rsel">${monthOpts}</select></label></div></section>
- <section class="estats"><div class="stat"><label>Progress</label><div class="big">${st.pct}%</div><div class="sub">page ${st.maxTo>=st.s?Math.min(st.maxTo,st.e):'—'} of ${st.e}</div><div class="track"><div class="fill" style="width:${st.pct}%"></div></div></div>
- <div class="stat"><label>Daily target</label><div class="big">${st.target}</div><div class="sub">pages a day</div></div>
- <div class="stat"><label>Pages left</label><div class="big">${Math.max(0,st.e-Math.max(st.maxTo,st.s-1))}</div><div class="sub">${st.finish?'finished '+parseYmd(st.finish).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'to finish the book'}</div></div>
- <div class="stat"><label>Books finished</label><div class="big">${fin}</div><div class="sub">of 12 this year</div></div></section>
+ ${(()=>{const lt=rd.log[ymd(t)],todayPg=lt?rdPages(st,lt):0,left=Math.max(0,st.e-Math.max(st.maxTo,st.s-1)),qd=qs.filter(q=>q.done).length,c=['#818cf8','#f0abfc'];
+ const sm=(p,col,inner,val,lab)=>`<div>${ringSVG(p,46,5,col[0],col[1],inner,'')}<div><b>${val}</b><span>${lab}</span></div></div>`;
+ const mo=rd.plan.map(en=>{const s2=rdState(en.m),pc=s2.finish?100:s2.pct;return`<div class="mo${en.m===rdView?' on':''}" data-rm="${en.m}">${ringSVG(pc,50,5,'#a78bfa','#67e8f9',pc>=100?'✓':pc+'',  '')}<small>${rdMonthName(en.m).slice(0,3)}</small></div>`}).join('');
+ return`<section class="rdh"><div class="bigrg" style="position:relative">${ringSVG(st.pct,190,14,'#818cf8','#f0abfc',`<span class="serif">${st.pct}<small style="display:inline;font:600 22px Georgia,serif;letter-spacing:0;text-transform:none">%</small></span><small>${st.maxTo>=st.s?'page '+Math.min(st.maxTo,st.e)+' of '+st.e:'not started'}</small>`,'',isCur&&!st.finish)}<div class="cvr">${coverHtml(st.id,'rcov')}</div></div>
+ <div style="position:relative"><div class="ph-eye">${isCur?'Reading now':rdView<cur?'Past month':'Coming up'} · ${rdMonthName(rdView)} 2027</div><h2 class="serif">${esc(st.def.t)}</h2><div class="by">${esc(st.def.a)} · ${st.target} pages a day${st.finish?' · finished '+parseYmd(st.finish).toLocaleDateString('en-US',{month:'short',day:'numeric'}):''}</div>
+ <div class="rsm">${isCur?sm(Math.min(100,todayPg/st.target*100),c,todayPg,todayPg+' / '+st.target,'pages today'):sm(st.ds.length/st.days*100,c,st.ds.length,st.ds.length+' days','read this month')}${sm(100-st.pct,['#fb7185','#fdba74'],left,left+' pages','left to read')}${sm(qd/3*100,['#34d399','#a3e635'],qd,qd+' of 3','quests done')}${sm(fin/12*100,['#fbbf24','#fde047'],fin,fin+' of 12','books finished')}</div></div>
+ <div class="months">${mo}</div></section>`})()}
  <section class="card eb rdtop">${coverHtml(st.id,'rcov big')}<div class="rcmain"><div class="tag">${isCur?'This month':rdView<cur?'Past month':'Coming up'}</div><b style="font-size:17px">${esc(st.def.t)}</b>
  <div class="rbar2" style="margin:10px 0"><i style="width:${st.pct}%"></i></div><p class="sub">${st.prog} of ${st.len} pages read · the PDF's own page numbers (the notes and credits at the back are skipped)</p>
  ${st.finish?`<div class="res pass">Finished on ${parseYmd(st.finish).toLocaleDateString('en-US',{month:'long',day:'numeric'})}. The rest of the month is free in the tracker.</div>`:''}
@@ -1543,6 +1625,7 @@ qa('[data-qs]').forEach(b=>b.onclick=()=>{const n=+b.dataset.qs,txt=q('#qr'+n).v
  q('#cqCopy').onclick=()=>{const a=Math.round(+q('#cqFrom').value),b=Math.round(+q('#cqTo').value);if(!(a>=1)||!(b>=a))return q('#cqErr').textContent='Enter the first and last page (the last one cannot be before the first).';if(b>st.def.pdf)return q('#cqErr').textContent='This PDF only has '+st.def.pdf+' pages.';q('#cqErr').textContent='';copyText(questPrompt(st,a,b,'I have read pages '+a+' to '+b+'.',false),q('#cqCopy'))};
  q('#rdNotes').oninput=e=>{rd.notes[rdView]=e.target.value;saveAll()};
  q('#rdLang').onchange=e=>{rd.settings.lang=e.target.value;saveAll()};
+ qa('[data-rm]').forEach(b=>b.onclick=()=>{rdView=b.dataset.rm;rdRender();window.scrollTo(0,0)});
  qa('[data-ed]').forEach(b=>b.onclick=()=>openReadLog(parseYmd(b.dataset.ed)));
  qa('.prow .pmain, .prow .rcov').forEach(el=>el.onclick=()=>{rdView=el.closest('.prow').dataset.m;rdRender();window.scrollTo(0,0)});
  qa('.pin input').forEach(inp=>inp.onchange=()=>{const en=rdEntry(inp.dataset.m),v=Math.round(+inp.value),d=BOOKS_DEF[en.id],f=inp.dataset.f,msg=q('#rdMsg');
@@ -1566,8 +1649,28 @@ const SPQ=[
  {id:'gossip',t:'Did I gossip or get into negative conversations?',short:'Gossip and negativity'},
  {id:'think',t:'Did I say something without thinking first?',short:'Thinking before speaking'},
  {id:'joke',t:'Did I make inappropriate jokes or tease someone too much?',short:'Jokes and teasing'}];
+const SP_CORE='curse',SP_OLD=['curse','cowork','gossip','think','joke'];
 const SP_FROM='2026-12-29',SP_START='2027-01-01',SP_FREE=80,SP_MID=50,SPV=[100,50,0],SPL=['Never','Once or twice','Many times'],SPKEY=['never','once_or_twice','many_times'];
 const SPTIPS={
+ listen:'In your next conversation, ask one more question before giving your own opinion. Listening is a way to love people.',
+ interrupt:'Count to two after they stop talking. Let them finish, then answer.',
+ react:'When anger rises, ask: what could be hurting them? Then answer slowly, with a soft voice.',
+ judge:'Assume there is a story you do not know. Ask one curious question before you decide about someone.',
+ proud:'Do one good thing today where nobody will know. Let others shine.',
+ regret:'When emotion is high, wait before you speak. Name the feeling first, then decide what to say.',
+ defend:'Say thank you for the correction first. Decide later whether it was right.',
+ grudge:'Pray for the person and choose one small act of forgiveness. Forgiveness is a decision, not a feeling.',
+ push:'Ask for what you need openly and honestly, and accept a no with respect.',
+ lie:'Say the true thing kindly. Small lies make the next one easier.',
+ complain:'Before you complain, say one thing you are thankful for, then ask what you can do about it.',
+ kind:'Look up from your phone when you walk. Greet one person and ask how they really are.',
+ compare:'Celebrate someone else\'s win out loud. Compare yourself only with who you were yesterday.',
+ zrules:'Write your rules before the trade. If you feel fear or greed, stop and breathe first. Protecting your plan is the win.',
+ zstop:'Decide your stop before entering and never move it. A loss within the plan is a good trade.',
+ zblame:'Say: I am responsible for my result. Then write one thing you can change next time.',
+ hskip:'Shrink the promise to two minutes and do it now. Tomorrow-you has the same excuses.',
+ hphone:'Put the phone in another room for your next task. Make the good action the easy one.',
+ htwice:'One miss is an accident, two is a new habit. Do the smallest version of the habit right now.',
  curse:'Pick the moment you swear most (traffic, stress, banter) and decide on a replacement word. When you slip, notice it and reset instead of giving up on the day.',
  cowork:'Start the shift with one respectful intention. If tension rises, pause and ask a question instead of reacting.',
  gossip:'When gossip starts, change the subject or say something neutral. If it continues, walk away.',
@@ -1578,8 +1681,8 @@ const fmtPct=x=>{if(x==null||isNaN(x))return'—';const f=Math.floor(x*10+1e-9)/
 const pct1=x=>Math.round(x*10)/10;
 const spQs=date=>SPQ.filter(q=>!(q.work&&date.getDay()===0));
 function spCalc(date,a){if(!a||!a.q)return null;const qs=spQs(date);if(qs.some(q=>a.q[q.id]==null))return null;
- const sum=qs.reduce((s,q)=>s+SPV[a.q[q.id]],0),n=qs.length,pay=sum>=SP_FREE*n?0:sum>=SP_MID*n?1000:2000;
- return{sum,n,score:sum/n,pay,band:pay===0?'free':pay===1000?'mid':'low'}}
+ const sum=qs.reduce((s,q)=>s+SPV[a.q[q.id]],0),n=qs.length,slips=qs.filter(q=>a.q[q.id]>0).length,pay=slips<=1?0:sum>=SP_MID*n?2000:4000;
+ return{sum,n,slips,score:sum/n,pay,band:pay===0?'free':pay===2000?'mid':'low'}}
 function spMonth(mk){const p=mk.split('-').map(Number),num=new Date(p[0],p[1],0).getDate(),t=today0();
  const s={mk,active:0,answered:0,missing:0,sum:0,owed:0,costDays:0,free:0,mid:0,low:0,perQ:{}};
  SPQ.forEach(q=>s.perQ[q.id]={n:0,sum:0,never:0,once:0,many:0});
@@ -1622,6 +1725,37 @@ function moneySummary(mk){const pm=penMonth(mk);if(!pm.hasAny&&!pm.noPen.length)
   byDestination:pm.groups.map(g=>({destination:g.name,owedCOP:g.owed,paidCOP:g.paid,stillOwedCOP:g.still,sources:g.items.map(i=>i.kind==='speech'?{source:'Speech & Communication',daysWithPenalty:i.fails,owedCOP:i.owed}:{source:i.name,penaltyEachCOP:i.each,per:i.kind==='week'?'missed week':'missed day',failures:i.fails,excusedAsReasonable:i.excused||0,owedCOP:i.owed})})),
   tasksWithoutPenalty:pm.noPen}}
 const money0=n=>Math.round(n).toLocaleString('en-US');
+
+/* ---------- celebration ---------- */
+function celebrate(x,y,col,big){try{
+ const cols=[col||'#22d3ee','#22d3ee','#8b5cf6','#f6a96b','#4ade80','#fff'];
+ const r=document.createElement('div');r.className='cfr';r.style.cssText+=`left:${x}px;top:${y}px;border-color:${col||'#22d3ee'}`;document.body.appendChild(r);setTimeout(()=>r.remove(),800);
+ const box=document.createElement('div');box.className='cfx';document.body.appendChild(box);
+ const n=big?90:26;
+ for(let i=0;i<n;i++){const e=document.createElement('i');const sx=big?innerWidth/2:x,sy=big?innerHeight*.45:y;e.style.left=sx+'px';e.style.top=sy+'px';e.style.background=cols[i%cols.length];
+  const a=Math.random()*Math.PI*2,v=(big?260:90)+Math.random()*(big?420:120),dx=Math.cos(a)*v,dy=Math.sin(a)*v-(big?120:40);
+  box.appendChild(e);e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+(big?260:90)}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:(big?1700:800)+Math.random()*500,easing:'cubic-bezier(.15,.7,.3,1)',fill:'forwards'})}
+ setTimeout(()=>box.remove(),2400);
+ if(big){const o=document.createElement('div');o.className='bigwin';
+  o.innerHTML=`<div class="bwc"><svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="#1e2a52" stroke-width="10"/><circle class="bwr" cx="90" cy="90" r="80" fill="none" stroke="url(#bwg)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 90 90)"/><defs><linearGradient id="bwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M55 93l24 24 46-50" fill="none" stroke="#4ade80" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Perfect day!</h2><p>Every win done. 100%.</p><small>tap to continue</small></div>`;
+  const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),450)};o.onclick=close;setTimeout(close,4200);document.body.appendChild(o);
+  if(navigator.vibrate)try{navigator.vibrate([60,40,120])}catch(e){}}
+}catch(e){}}
+function pcBreak(pm){const its=[];pm.groups.forEach(g=>g.items.forEach(i=>its.push(i)));const tot=pm.owed;
+ if(!its.length)return'';
+ if(!(tot>0))return`<div class="leak" style="background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.3)">No penalties yet this month. Clean so far.</div>`;
+ const cs=['#ff6b6b','#f6a96b','#8b5cf6','#22d3ee','#4ade80','#3b82f6'];const s=its.filter(i=>i.owed>0).sort((a,b)=>b.owed-a.owed);
+ const top=s[0],tp=Math.round(top.owed/tot*100);
+ return`<div class="leak">Biggest leak: <b>${esc(top.name)}</b>, ${tp}% of what you owe this month.</div><div class="pcbar">`+s.map((i,n)=>{const p=Math.round(i.owed/tot*100);return`<div class="pcrow"><span>${esc(i.name)}</span><div class="tr"><div class="fl" style="--w:${p}%;background:${cs[n%cs.length]}"></div></div><b>${p}%</b></div>`}).join('')+`</div>`}
+
+function celebrateNight(c,x,y){try{const ok=c.pay===0,clean=c.slips===0;
+ if(ok)celebrate(x,y,clean?'#4ade80':'#22d3ee',false);
+ const o=document.createElement('div');o.className='bigwin';
+ const col=ok?'#4ade80':'#f6a96b';
+ o.innerHTML=`<div class="bwc"><div class="moon"><i></i><b></b><b></b><b></b></div><h2>${clean?'Clean day':ok?'Day saved':'Tomorrow is a new start'}</h2><p>${clean?'Every word was under control. 100%.':ok?'One slip and still free. Learn from it.':'Be honest, learn, and try again tomorrow.'}</p><small>tap to continue</small></div>`;
+ const close=()=>{o.classList.add('out');setTimeout(()=>o.remove(),450)};o.onclick=close;setTimeout(close,3800);document.body.appendChild(o);
+ if(clean){const big=document.createElement('div');big.className='cfx';document.body.appendChild(big);setTimeout(()=>big.remove(),2200);for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.top='-10px';e.style.background=['#facc15','#22d3ee','#8b5cf6','#fff'][i%4];big.appendChild(e);e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translateY(${innerHeight+20}px) rotate(${Math.random()*720}deg)`,opacity:.2}],{duration:1400+Math.random()*700,delay:Math.random()*400,easing:'ease-in',fill:'forwards'})}}
+}catch(e){}}
 function renderMoneyCard(){const c=$('moneyCard');if(!c)return;const t=today0(),mk=ymd(t)>=SP_START?ymd(t).slice(0,7):'2026-12',pm=penMonth(mk),has=!!planFor(+mk.slice(0,4),+mk.slice(5)-1);
  c.hidden=false;const live=pm.live,ub=live?unpaidBefore(mk):0;
  const unit=i=>i.kind==='week'?'week':'day';
@@ -1632,8 +1766,9 @@ function renderMoneyCard(){const c=$('moneyCard');if(!c)return;const t=today0(),
  else{
   body=`<div class="spmoney"><div><div class="sub">Owed this month</div><div class="big2n">${money(pm.owed)}</div></div><div><div class="sub">Paid</div><div class="big2n">${money(pm.paid)}</div></div><div><div class="sub">Still owed</div><div class="big2n" style="color:${pm.still?'var(--coral)':'var(--green)'}">${money(pm.still)}</div></div></div>`
    +(ub?`<p class="sub">Unpaid from earlier months: <b style="color:var(--coral)">${money(ub)}</b></p>`:'')
+   +pcBreak(pm)
    +(pm.hasAny?pm.groups.map((g,gi)=>`<div class="mgroup"><div class="mgh"><b>${esc(g.name)}</b><span class="sub">owed ${money(g.owed)} · paid ${money(g.paid)}</span></div>`
-     +g.items.map(i=>i.kind==='speech'?`<div class="mline"><span>Speech check-in</span><span class="sub">${i.fails} day${i.fails===1?'':'s'} with a penalty (${money(1000)} or ${money(2000)})</span><b>${money(i.owed)}</b></div>`:`<div class="mline"><span>${esc(i.name)}</span><span class="sub">${i.fails} missed ${unit(i)}${i.fails===1?'':'s'} × ${money(i.each)}${i.excused?` · ${i.excused} excused (reasonable)`:''}</span><b>${money(i.owed)}</b></div>`).join('')
+     +g.items.map(i=>i.kind==='speech'?`<div class="mline"><span>Speech check-in</span><span class="sub">${i.fails} day${i.fails===1?'':'s'} with a penalty (${money(2000)} or ${money(4000)})</span><b>${money(i.owed)}</b></div>`:`<div class="mline"><span>${esc(i.name)}</span><span class="sub">${i.fails} missed ${unit(i)}${i.fails===1?'':'s'} × ${money(i.each)}${i.excused?` · ${i.excused} excused (reasonable)`:''}</span><b>${money(i.owed)}</b></div>`).join('')
      +`<div class="btns">${g.still>0?`<button class="btn" type="button" data-mpay="${gi}">I paid ${money(g.still)} to ${esc(g.name)}</button>`:''}${g.paid>0?`<button class="btn" type="button" data-munpay="${gi}">Undo payment</button>`:''}${g.owed>0&&g.still===0?`<span class="sub" style="align-self:center;color:var(--green)">Paid ✓</span>`:''}</div></div>`).join(''):'<p class="sub">No penalties set yet. Press Edit penalties to give each task an amount and a name for where the money goes.</p>')
    +(pm.noPen.length&&pm.hasAny?`<p class="sub">No penalty on: ${pm.noPen.map(esc).join(', ')}.</p>`:'')
    +`<p class="sub">A miss with a <b>reasonable</b> reason costs nothing. A <b>not reasonable</b> miss (or one you have not explained yet) costs its penalty. Today's misses are counted tomorrow. Nothing is charged automatically: this only measures your accountability.</p>`}
@@ -1681,14 +1816,14 @@ function renderSpeechCard(){const c=$('speechCard');if(!c)return;const t=today0(
  c.innerHTML=`<div class="ebtop"><div><div class="tag">Speech &amp; Communication</div><b style="font-size:19px">Evening check-in</b></div>${beta?'<span class="pill">Beta · no money yet</span>':''}</div>
  <div class="sptabs">${opts.map((d,i)=>`<button type="button" data-sd="${i}" class="${i===spSel?'on':''}">${lab(d,i===0?'Today':'Yesterday')}${mrv.sp[ymd(d)]?' ✓':''}</button>`).join('')}</div>
  ${prevOpen?'<p class="sub" style="color:var(--gold)">Yesterday has no answers yet. You can fill it in until the end of today.</p>':''}
- <p class="sub">Be honest. Never = 100%, once or twice = 50%, many times = 0%. The day score is the average. 80% or more is free, 50% to 80% costs ${money(1000)}, below 50% costs ${money(2000)}.${date.getDay()===0?' Sunday is your day off, so the coworker question is skipped.':''}</p>
+ <p class="sub">Be honest. Never = 100%, once or twice = 50%, many times = 0%. You can slip on <b>one</b> question and the day is still free. Two or more slips: ${money(2000)} if the day score is 50% or more, ${money(4000)} if it is below 50%.${date.getDay()===0?' Sunday is your day off, so the coworker question is skipped.':''}</p>
  <div class="spqs">${qs.map(q=>`<div class="spq"><div class="spt">${esc(q.t)}</div><div class="spopt">${SPL.map((l,i)=>`<button type="button" data-q="${q.id}" data-v="${i}" class="${dr[q.id]===i?'on v'+i:''}">${l}</button>`).join('')}</div></div>`).join('')}</div>
- <div class="sppreview">${calc?`Day score <b>${fmtPct(calc.score)}</b> · ${calc.pay===0?'<span style="color:var(--green)">free</span>':'<span style="color:var(--coral)">'+money(calc.pay)+'</span>'}${beta?' <span class="sub">(beta: not counted)</span>':''}`:`<span class="sub">Answer all ${qs.length} questions to see the score (${qs.filter(q=>dr[q.id]!=null).length} of ${qs.length} so far).</span>`}</div>
+ <div class="sppreview">${calc?`Day score <b>${fmtPct(calc.score)}</b> · ${calc.slips} slip${calc.slips===1?'':'s'} · ${calc.pay===0?'<span style="color:var(--green)">free</span>':'<span style="color:var(--coral)">'+money(calc.pay)+'</span>'}${beta?' <span class="sub">(beta: not counted)</span>':''}`:`<span class="sub">Answer all ${qs.length} questions to see the score (${qs.filter(q=>dr[q.id]!=null).length} of ${qs.length} so far).</span>`}</div>
  <div class="btns"><button class="btn gold" id="spSave" type="button" ${allIn&&dirty?'':'disabled'}>${saved?(dirty?'Save changes':'Saved ✓'):'Save today\'s check-in'.replace("today's",spSel===0?"today's":"yesterday's")}</button></div>
  <div class="phase" style="margin-top:14px">${mkLabel(mk)}</div>${mh}`;
  c.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{spSel=+b.dataset.sd;renderSpeechCard()});
  c.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{dr[b.dataset.q]=+b.dataset.v;renderSpeechCard()});
- if($('spSave'))$('spSave').onclick=()=>{if(!allIn)return;const had=mrv.sp[k];mrv.sp[k]={q:clone(dr),at:Date.now()};if(had)mrv.sp[k].edited=true;saveAll();render()};
+ if($('spSave'))$('spSave').onclick=()=>{if(!allIn)return;const had=mrv.sp[k];mrv.sp[k]={q:clone(dr),at:Date.now()};if(had)mrv.sp[k].edited=true;const cc=spCalc(date,{q:dr}),bb=$('spSave').getBoundingClientRect();saveAll();render();if(cc)celebrateNight(cc,bb.left+bb.width/2,bb.top)};
  }
 
 /* =====================  Monthly review  ===================== */
@@ -1777,7 +1912,7 @@ function makeGoals(R){const c=[],wk=R.weakest||(R.items.length?R.items[0]:null);
  if(wk&&wk.percent<100){const tg=up5(wk.percent),al=Math.floor(wk.possible*(100-tg)/100);c.push({area:wk.name,goal:'Raise "'+wk.name+'" from '+wk.percent+'% to at least '+tg+'%: at most '+al+' missed '+(wk.kind==='weeks'?'weeks':'days')+' out of about '+wk.possible+'.'})}
  const S=R.speech;
  if(S&&S.perQuestion.length&&S.perQuestion[0].average<100){const q=S.perQuestion[0],cur=Math.round(q.never/q.answered*100),tg=up5(cur);c.push({area:'Speech: '+q.question,goal:'Answer "never" to "'+q.question+'" on at least '+tg+'% of days (this month: '+cur+'% of days).'})}
- if(S&&S.answered&&S.daysByBand.free/S.answered*100<80){const cur=Math.round(S.daysByBand.free/S.answered*100),tg=up5(cur);c.push({area:'Speech: daily score',goal:'Reach a daily speech score of 80% or more (the free band) on at least '+tg+'% of days (this month: '+cur+'%).'})}
+ if(S&&S.answered&&S.daysByBand.free/S.answered*100<80){const cur=Math.round(S.daysByBand.free/S.answered*100),tg=up5(cur);c.push({area:'Speech: daily score',goal:'Have at most one slip in the evening check-in (the free band) on at least '+tg+'% of days (this month: '+cur+'%).'})}
  if(R.worstWeekday&&R.worstWeekday.misses>=2)c.push({area:'Weekday pattern',goal:'Miss zero wins on '+R.worstWeekday.day+'s (this month: '+R.worstWeekday.misses+' misses on '+R.worstWeekday.day+'s).'});
  if(R.reading&&!R.reading.finishedOn&&R.reading.daysCounted>=5&&R.reading.daysTargetMet/R.reading.daysCounted<.8)c.push({area:'Reading',goal:'Hit the daily page target on at least 80% of days (this month: '+R.reading.daysTargetMet+' of '+R.reading.daysCounted+').'});
  if(R.english&&R.english.studyDaysPossible&&R.english.studyDaysDone/R.english.studyDaysPossible<.9)c.push({area:'English',goal:'Finish at least 90% of the English study days (this month: '+R.english.studyDaysDone+' of '+R.english.studyDaysPossible+').'});
@@ -1790,7 +1925,7 @@ const ABOUT={purpose:'Monthly export from Camilo\'s Daily Wins habit tracker. Pl
  dayStatus:{done:'win completed (English can also be "covered" by a catch-up lesson)','missed-confirmed':'eligible and not done, and the person recorded an honest reason (reason.type: r = reasonable, u = not reasonable)','missed-no-reason':'eligible and not done, but no reason recorded yet: the record is incomplete, not yet a confirmed failure',open:'English lesson missed but Friday/Saturday catch-up is still possible','not-applicable':'win was not required that day (not a chosen weekday, holiday for the gym, or the month\'s book was already finished)',future:'day has not happened yet','not-done-weekly-goal':'weekly goal win: no session that day, judge it with the weeklyGoals summary'},
  failureRule:'Failure percentage = missed required checks / required checks. Days or weeks that did not apply are never failures. Daily wins count each eligible day; weekly goals (gym) count each finished Monday-to-Sunday week once.',
  status:{complete:'month over and every record answered','in-progress':'month not over, numbers can still change',incomplete:'month over but some records are missing (see incompleteBecause); do not treat missing records as failures','no-plan':'no plan was locked for this month'},
- speech:{scale:'never = 100%, once_or_twice = 50%, many_times = 0%. Day score = average of the answered questions. The coworker question is skipped on Sundays (day off).',penalty:'Calculated per day: score >= 80% free, 50% to below 80% COP 1,000, below 50% COP 2,000. Days before 2027-01-01 are beta and do not count in money. Unanswered days are "not recorded", not failures. The money goes to the destination the person named for the speech section (see money.byDestination).'},
+ speech:{scale:'never = 100%, once_or_twice = 50%, many_times = 0%. Day score = average of the answered questions. Five questions per day, rotating from a pool (from Jesus-like character, Trading in the Zone, Atomic Habits and good parts of The Laws of Human Nature). The coworker question is never asked on Sundays (day off).',penalty:'Calculated per day: one slip (any answer other than never on one question) is forgiven and free; two or more slips cost COP 2,000 if the day score is 50% or more, COP 4,000 below 50%. Days before 2027-01-01 are beta and do not count in money. Unanswered days are "not recorded", not failures. The money goes to the destination the person named for the speech section (see money.byDestination).'},
  money:'Every task can have a penalty in COP, charged for each failure (each missed day, or each missed week for a weekly goal), and the person names where that money goes (for example God or savings). Failures before 2027-01-01 are beta and do not count. A miss the person marked as reasonable is excused and costs nothing (penaltyCOP 0, excusedAsReasonable true). A miss marked not reasonable, or a miss with no reason recorded yet, costs the penalty. Speech penalties are added to the same total. Payments are marked by the person per destination. This is an accountability measure; nothing is charged automatically.',
  reading:'Pages are the page numbers of the PDF viewer, not the printed book. One book per month in 2027.',
  english:'English course: one lesson per study day (Sunday to Thursday). Friday and Saturday are optional catch-up days.',
@@ -1807,7 +1942,7 @@ function dayRows(R){const p=R.month.split('-').map(Number),y=p[0],m=p[1]-1,t=tod
     else{const rs=reasons[k]&&reasons[k][w.id];if(rs){s='missed-confirmed';o.reason={type:rs.type,category:rs.cat,note:rs.note||''}}else s='missed-no-reason';if(w.pen>0&&k>=MONEY_FROM){if(rs&&rs.type==='r'){o.penaltyCOP=0;o.excusedAsReasonable=true}else o.penaltyCOP=w.pen}}}
    row.wins[w.name]=Object.assign({status:s},o)});
   if(k>=SP_FROM&&date<=t){const a=mrv.sp[k],c=spCalc(date,a);
-   row.speech=c?{answered:true,answers:Object.fromEntries(spQs(date).map(q=>[q.id,SPKEY[a.q[q.id]]])),scorePercent:pct1(c.score),penaltyCOP:c.pay,countsForMoney:k>=SP_START,beta:k<SP_START,skippedQuestions:SPQ.filter(q=>!spQs(date).includes(q)).map(q=>q.id)}:{answered:false,status:date.getTime()===t.getTime()?'today-not-answered-yet':'not-recorded'}}
+   row.speech=c?{answered:true,answers:Object.fromEntries(spQs(date).map(q=>[q.id,SPKEY[a.q[q.id]]])),scorePercent:pct1(c.score),penaltyCOP:c.pay,countsForMoney:k>=SP_START,beta:k<SP_START,skippedQuestions:SPQ.filter(q=>q.work&&date.getDay()===0).map(q=>q.id)}:{answered:false,status:date.getTime()===t.getTime()?'today-not-answered-yet':'not-recorded'}}
   const lg=rd.log[k];if(lg&&k.startsWith(R.month)){const st=rdState(R.month);row.reading={from:lg.from,to:lg.to,pages:st?rdPages(st,lg):null}}
   const ls=Object.keys(eng.done).filter(i=>eng.done[i].date===k).map(i=>({lesson:+i+1,score:eng.done[i].score,verdict:eng.done[i].verdict,coachNote:eng.done[i].fix||null}));if(ls.length)row.english=ls;
   rows.push(row)}return rows}
@@ -1850,7 +1985,7 @@ function reportHtml(R){const sec=(tag,title,body)=>`<section class="card eb rvse
  }
  const S=R.speech;
  h+=sec('Speech & Communication',S&&S.beta?'Beta month: no money counts':'Speech results',!S?'<p>No speech check-ins in this month yet. The check-in starts December 29, 2026.</p>':`<div class="rvstats"><div><div class="sub">Average score</div><div class="big2n">${S.average==null?'—':S.average+'%'}</div></div><div><div class="sub">Days answered</div><div class="big2n">${S.answered}<span class="sub"> / ${S.daysTracked}</span></div></div><div><div class="sub">Penalty</div><div class="big2n">${S.beta?'beta':money(S.penaltyOwedCOP)}</div><div class="sub">${S.beta?'not counted':'added to the money total'}</div></div><div><div class="sub">Trend</div><div style="margin-top:8px">${S.vsPrevious?trendTxt(S.vsPrevious.trend,S.vsPrevious.change)+'<div class="sub">vs '+esc(S.vsPrevious.month)+'</div>':'<span class="sub">No earlier month to compare yet.</span>'}</div></div></div>
-  <p class="sub">Days: ${S.daysByBand.free} free (80%+) · ${S.daysByBand.cost1000} at ${money(1000)} · ${S.daysByBand.cost2000} at ${money(2000)}${S.notRecorded?` · <b style="color:var(--coral)">${S.notRecorded} not recorded</b> (not counted as failures)`:''}. The speech penalty is calculated for each day and added to your money total; nothing is charged automatically.</p>
+  <p class="sub">Days: ${S.daysByBand.free} free (0 or 1 slip) · ${S.daysByBand.cost1000} at ${money(2000)} · ${S.daysByBand.cost2000} at ${money(4000)}${S.notRecorded?` · <b style="color:var(--coral)">${S.notRecorded} not recorded</b> (not counted as failures)`:''}. The speech penalty is calculated for each day and added to your money total; nothing is charged automatically.</p>
   ${S.perQuestion.map(x=>`<div class="hrow"><div><b>${esc(x.question)}</b><div class="sub">${x.never} never · ${x.onceOrTwice} once or twice · ${x.manyTimes} many times</div></div><div class="hnum">${x.average}%</div>${bar(x.average,x.average<70?'var(--coral)':'')}</div>`).join('')}
   ${S.mostFrequentSlips.length?`<p><b>Most frequent slips:</b> ${S.mostFrequentSlips.map(x=>esc(x.question)+' ('+x.days+' days)').join(', ')}</p>`:''}
   ${S.recommendations.length?'<div class="phase">Recommendations</div>'+S.recommendations.map(x=>`<p><b>${esc(x.question)}.</b> ${esc(x.advice)}</p>`).join(''):'<p class="sub">Every question is above 95%. Keep going.</p>'}`);
@@ -1957,9 +2092,19 @@ function engRender(){const cur=curIdx();if(view===null||view>cur)view=Math.min(c
   const base=eng.done[view]||{date:ymd(new Date())};eng.done[view]=Object.assign(base,{score:sc,verdict:verdictOf(sc),nw:$('rNew').value.trim(),fix:$('rFix').value.trim()});
   ED=engDates();saveAll();renderHero();engRender()};
  renderMap(cur)}
-function renderMap(cur){let h='';for(let w=0;w<52;w++){if(w%13===0)h+=`${w?'</div>':''}<div class="phase">${PHASES[w/13]}</div><div class="wgrid">`;
- let dots='';for(let d=0;d<PER_WEEK;d++){const i=w*PER_WEEK+d,e=eng.done[i];const cls='ld'+(e?(typeof e.score==='number'&&e.score<7?' warn':' done'):'')+(i===cur?' cur':'')+(i>cur?' lock':'')+(i===view?' view':'');dots+=`<button class="${cls}" data-i="${i}" title="Lesson ${i+1}: ${i===TOTAL_LESSONS-1?'Graduation assessment':FOCUS[d]}"></button>`}
- h+=`<div class="wc"><small>Week ${w+1}</small><div class="t">${esc(WEEKS[w][0])}</div><div class="dots">${dots}</div></div>`}
+let __rg=0;
+function ringSVG(p,size,sw,c1,c2,inner,cls,orbit){const id='rg'+(++__rg),r=(size-sw)/2,C=2*Math.PI*r,pp=Math.max(0,Math.min(100,p||0)),off=C*(1-pp/100),m=size/2;
+ return `<div class="rg ${cls||''}" style="width:${size}px;height:${size}px;--g1:${c1}">${orbit?`<div class="orbit" style="--oc:${c2}"></div>`:''}<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="${sw}"/><circle class="rgp" cx="${m}" cy="${m}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C}" style="--c:${C};--o:${off}" transform="rotate(-90 ${m} ${m})"/></svg><div class="rgin">${inner==null?'':inner}</div></div>`}
+const PH_COL=[['#60a5fa','#22d3ee'],['#a78bfa','#f0abfc'],['#34d399','#a3e635'],['#fb923c','#fde047']];
+function renderMap(cur){let dn=0;for(let i=0;i<TOTAL_LESSONS;i++)if(eng.done[i])dn++;
+ const cw=Math.min(51,Math.floor(Math.min(cur,TOTAL_LESSONS-1)/PER_WEEK)),pct=Math.round(dn/TOTAL_LESSONS*100),ph=Math.floor(cw/13);
+ let h=`<div class="mhero">${ringSVG(pct,128,11,'#60a5fa','#f0abfc',`<span class="serif" style="font-size:38px">${pct}<small style="font-size:16px">%</small></span>`,'',true)}<div style="position:relative"><h3 class="serif">Your English <i>journey</i></h3><div class="mhsub">${dn===0?'Lesson 1 is waiting. Every finished lesson lights up a dot below.':dn>=TOTAL_LESSONS?'All 260 lessons finished. Graduate.':'Keep going. One lesson at a time is how 52 weeks turn into C1.'}</div><div class="mchips"><span><b>${dn}</b> / ${TOTAL_LESSONS} lessons</span><span>Week <b>${cw+1}</b> of 52</span><span>${PHASES[ph]}</span></div></div></div>`;
+ for(let w=0;w<52;w++){const pi=Math.floor(w/13),[c1,c2]=PH_COL[pi];
+  if(w%13===0){let pd=0;for(let i=pi*65;i<pi*65+65;i++)if(eng.done[i])pd++;const nm=PHASES[pi].split(' '),last=nm.pop();
+   h+=`${w?'</div>':''}<div class="ph2"><div><div class="ph-eye">Phase ${pi+1} · weeks ${w+1}–${w+13}</div><div class="ph-t serif">${nm.join(' ')} <i>${last}</i></div></div>${ringSVG(Math.round(pd/65*100),58,6,c1,c2,`<b style="font-size:12px">${Math.round(pd/65*100)}%</b>`,'')}</div><div class="wgrid2">`}
+  let dots='',got=0;for(let d=0;d<PER_WEEK;d++){const i=w*PER_WEEK+d,e=eng.done[i];if(e)got++;const cls='ld'+(e?(typeof e.score==='number'&&e.score<7?' warn':' done'):'')+(i===cur?' cur':'')+(i>cur?' lock':'')+(i===view?' view':'');dots+=`<button class="${cls}" data-i="${i}" title="Lesson ${i+1}: ${i===TOTAL_LESSONS-1?'Graduation assessment':FOCUS[d]}"></button>`}
+  const st=w*PER_WEEK>cur?' lock':w===cw?' now':'',full=got===PER_WEEK?' full':'';
+  h+=`<div class="wc2${st}${full}" style="--i:${w%13};--rot:${(w%2?1:-1)*(.5+(w%3)*.35)}deg;--g1:${c1}"><div class="wtop"><span class="wn serif">${w+1}</span>${ringSVG(got/PER_WEEK*100,34,4,c1,c2,`<span style="font-size:10px;font-weight:800">${got}</span>`,'')}</div><div class="wk">Week</div><div class="wt">${esc(WEEKS[w][0])}</div><div class="dots">${dots}</div>${got===PER_WEEK?'<span class="spark">✦</span>':''}</div>`}
  h+='</div>';$('map').innerHTML=h;$('map').querySelectorAll('.ld').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i<=cur&&i<TOTAL_LESSONS){view=i;engRender();window.scrollTo(0,0)}})}
 
 /* ---------- Today's English class (Tracker tab) ---------- */
@@ -1986,7 +2131,7 @@ function renderWeekCard(){const c=$('weekCard');if(!c)return;const t=today0(),p=
   let msg;if(!need)msg='No possible days this week.';else if(got>=need)msg='Goal reached. Anything more is a bonus.';else if(got+left<need)msg=`Only ${left} possible day${left===1?'':'s'} left, so this week's goal can no longer be reached.`;else msg=`${need-got} more to go · ${left} possible day${left===1?'':'s'} left (${days.join(', ')})`;
   if(need<w.target)msg+=` Holidays lower this week's goal from ${w.target} to ${need}.`;
   h+=`<div class="wkrow"><div><b style="color:${w.color}">${esc(w.name)}</b> <span class="muted">${got} of ${need} this week</span></div><div class="wdots">${Array.from({length:need},(_,i)=>`<i class="${i<got?'on':''}" style="--c:${w.color}"></i>`).join('')}</div><div class="sub">${msg}</div></div>`});
- const hn=HOLN[ymd(t)];if(hn&&ws.some(w=>w.holidays))h+=`<div class="sub" style="margin-top:8px">Today is a holiday (${esc(hn)}). Wins marked closed on holidays are blocked.</div>`;
+ const hn=HOLN[ymd(t)];if(hn&&ws.some(w=>w.holidays))h+=`<div class="sub" style="margin-top:8px">Today is a holiday (${esc(hn)}). Wins closed on holidays do not count as missed, but you can still tick one if you did it anyway.</div>`;
  c.innerHTML=h}
 
 /* timer: counts up; the minimum and the maximum are chosen by the person */
@@ -2014,7 +2159,7 @@ window.__dw={dailyQuizPrompt,minsOf,scaleParts,excusedMiss,winFails,showMiss,get
   var SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
   var LS = window.localStorage, origSet = Storage.prototype.setItem, origGet = Storage.prototype.getItem;
   var K_AT = 'cloudsync_at_' + CFG.app, K_BASE = 'cloudsync_base_' + CFG.app, K_ON = 'cloudsync_on', K_CID = 'cloudsync_cid', K_BAK = 'cloudsync_backup_' + CFG.app, K_LAST = 'cloudsync_last_' + CFG.app;
-  var token = null, tokenExp = 0, tc = null, ready = false, timer = null, busy = false, state = 'off', msg = '';
+  var token = null, tokenExp = 0, tc = null, ready = false, timer = null, busy = false, state = 'off', msg = '', quiet = false, lastTry = 0;
   function get(k) { try { return origGet.call(LS, k); } catch (e) { return null; } }
   function set(k, v) { try { origSet.call(LS, k, v); } catch (e) {} }
   function cid() { return CLIENT_ID || get(K_CID) || ''; }
@@ -2032,7 +2177,7 @@ window.__dw={dailyQuizPrompt,minsOf,scaleParts,excusedMiss,winFails,showMiss,get
   /* ---------- UI ---------- */
   var css = document.createElement('style');
   css.textContent = '#cs-bar{position:fixed;left:12px;bottom:12px;z-index:9990;display:flex;gap:8px;font-family:Inter,system-ui,sans-serif}#cs-bar a,#cs-bar button{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;color:#e6ecff;text-decoration:none;cursor:pointer;background:rgba(12,18,48,.82);border:1px solid rgba(140,160,255,.35);backdrop-filter:blur(10px);box-shadow:0 6px 24px -8px #000}#cs-bar i{width:9px;height:9px;border-radius:50%;background:#64748b}#cs-bar .ok i{background:#34d399;box-shadow:0 0 8px #34d399}#cs-bar .sync i{background:#60a5fa;animation:csb .8s infinite}#cs-bar .err i{background:#fb7185;box-shadow:0 0 8px #fb7185}@keyframes csb{50%{opacity:.3}}' +
-    '#cs-pan{position:fixed;left:12px;bottom:62px;z-index:9991;width:min(340px,calc(100vw - 24px));padding:18px;border-radius:20px;color:#e6ecff;font:13px/1.45 Inter,system-ui,sans-serif;background:linear-gradient(160deg,rgba(30,40,90,.96),rgba(12,16,40,.97));border:1px solid rgba(140,160,255,.4);box-shadow:0 20px 60px -10px #000;display:none}#cs-pan h4{font-size:15px;font-weight:900;margin-bottom:4px}#cs-pan p{opacity:.8;margin:4px 0 10px}#cs-pan input[type=text]{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(140,160,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:12px;margin:4px 0 10px}#cs-pan .row{display:flex;flex-wrap:wrap;gap:8px}#cs-pan button{padding:9px 13px;border-radius:12px;font-weight:800;font-size:12px;color:#fff;background:rgba(99,120,255,.25);border:1px solid rgba(140,160,255,.4);cursor:pointer}#cs-pan button.main{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-color:transparent}#cs-pan small{display:block;opacity:.6;margin-top:10px}';
+    '@media(max-width:850px){#cs-bar{bottom:88px!important}#cs-pan{bottom:138px!important}}#cs-pan{position:fixed;left:12px;bottom:62px;z-index:9991;width:min(340px,calc(100vw - 24px));padding:18px;border-radius:20px;color:#e6ecff;font:13px/1.45 Inter,system-ui,sans-serif;background:linear-gradient(160deg,rgba(30,40,90,.96),rgba(12,16,40,.97));border:1px solid rgba(140,160,255,.4);box-shadow:0 20px 60px -10px #000;display:none}#cs-pan h4{font-size:15px;font-weight:900;margin-bottom:4px}#cs-pan p{opacity:.8;margin:4px 0 10px}#cs-pan input[type=text]{width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(140,160,255,.4);background:rgba(0,0,0,.35);color:#fff;font-size:12px;margin:4px 0 10px}#cs-pan .row{display:flex;flex-wrap:wrap;gap:8px}#cs-pan button{padding:9px 13px;border-radius:12px;font-weight:800;font-size:12px;color:#fff;background:rgba(99,120,255,.25);border:1px solid rgba(140,160,255,.4);cursor:pointer}#cs-pan button.main{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-color:transparent}#cs-pan small{display:block;opacity:.6;margin-top:10px}';
   document.head.appendChild(css);
   var bar = document.createElement('div'); bar.id = 'cs-bar';
   bar.innerHTML = '<a href="index.html" title="Back to the home page">⌂ Home</a><button id="cs-btn"><i></i><span id="cs-lbl">Cloud save</span></button>';
@@ -2045,11 +2190,11 @@ window.__dw={dailyQuizPrompt,minsOf,scaleParts,excusedMiss,winFails,showMiss,get
     var b = $('cs-btn'); if (!b) return;
     b.className = state === 'ok' ? 'ok' : state === 'sync' ? 'sync' : state === 'err' ? 'err' : '';
     var last = get(K_LAST);
-    $('cs-lbl').textContent = state === 'ok' ? 'Saved' + (last ? ' · ' + fmt(last) : '') : state === 'sync' ? 'Saving…' : state === 'err' ? 'Tap to fix' : (get(K_ON) ? 'Reconnect' : 'Cloud save');
+    $('cs-lbl').textContent = state === 'ok' ? 'Saved' + (last ? ' · ' + fmt(last) : '') : state === 'sync' ? 'Saving…' : state === 'err' ? 'Tap to fix' : (get(K_ON) ? 'Tap to sync' : 'Cloud save');
     if (pan.style.display !== 'block') return;
     var on = !!get(K_ON), need = !cid();
-    pan.innerHTML = '<h4>☁ Cloud save · ' + CFG.app + ' <span style="opacity:.5;font-weight:600">v2</span></h4>' +
-      '<p>' + (state === 'ok' ? 'Your data is saved to your Google Drive. Open this app on any device, connect once, and it loads the same.' : state === 'err' ? (msg || 'Something went wrong.') : state === 'sync' ? 'Working…' : 'Connect your Google Drive so this app is saved and opens the same on your phone and computer.') + '</p>' +
+    pan.innerHTML = '<h4>☁ Cloud save · ' + CFG.app + ' <span style="opacity:.5;font-weight:600">v4</span></h4>' +
+      '<p>' + (state === 'ok' ? 'Your data is saved to your Google Drive. Open this app on any device and tap anywhere once: it loads the newest version by itself.' : state === 'err' ? (msg || 'Something went wrong.') : state === 'sync' ? 'Working…' : 'Connect your Google Drive so this app is saved and opens the same on your phone and computer.') + '</p>' +
       '<label>Google Client ID (the same one your expense report uses)</label><input type="text" id="cs-cid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + cid().replace(/"/g, '') + '">' +
       '<div class="row"><button class="main" id="cs-go">' + (on ? 'Sync now' : 'Connect Google Drive') + '</button>' + (on ? '<button id="cs-off">Disconnect</button>' : '') + '<button id="cs-exp">Export backup</button><button id="cs-imp">Import backup</button></div>' +
       '<input type="file" id="cs-file" accept=".json,application/json" style="display:none"><small>Saved in a private hidden folder of your own Drive. Only this app can see it.</small>';
@@ -2100,10 +2245,12 @@ window.__dw={dailyQuizPrompt,minsOf,scaleParts,excusedMiss,winFails,showMiss,get
       var rAt = +rem.savedAt || 0;
       if (rAt === base && !dirty) return set(K_LAST, String(Date.now()));          // already in sync
       if (!base && hasData()) {                                                    // first time on this device, both sides have data
+        if (quiet) return null;
         if (confirm('Your Drive already has saved ' + CFG.app + ' data (from ' + fmt(rAt) + ').\n\nOK = load the Drive data here (recommended; this device\'s data is kept as a backup).\nCancel = keep THIS device\'s data and replace the Drive copy.')) return applyRemote(rem);
         at = Date.now(); set(K_AT, String(at)); return push();
       }
       if (rAt > base && dirty) {                                                   // both changed
+        if (quiet) return null;
         if (confirm('This device and your Drive both changed ' + CFG.app + ' since the last sync.\n\nOK = keep the NEWER one (' + (rAt > at ? 'Drive' : 'this device') + ').\nCancel = do nothing for now.')) return rAt > at ? applyRemote(rem) : push();
         return null;
       }
@@ -2111,16 +2258,22 @@ window.__dw={dailyQuizPrompt,minsOf,scaleParts,excusedMiss,winFails,showMiss,get
       return dirty ? push() : null;                                                // this device is newer
     });
   }
-  function connect(interactive) {
-    if (busy) return; busy = true; setState('sync');
+  function connect(interactive, q) {
+    if (busy) return; busy = true; quiet = !!q; lastTry = Date.now(); if (!q) setState('sync');
     return getToken(interactive).then(function () { set(K_ON, '1'); return reconcile(); }).then(function () { ready = true; setState('ok'); })
-      .catch(function (e) { ready = true; if (e.status === 401) token = null; setState('err', e.message || 'Could not sync.'); }).then(function () { busy = false; });
+      .catch(function (e) { ready = true; if (e.status === 401) token = null; if (!q || state !== 'ok') setState('err', e.message || 'Could not sync.'); }).then(function () { busy = false; quiet = false; });
+  }
+  /* sync on the first tap / key press after opening (browsers only allow the Google sign-in after a tap), then keep pulling newer data */
+  function arm() {
+    var h = function () { if (!get(K_ON) || !cid() || busy) return; if (token && Date.now() < tokenExp - 60000) return; if (Date.now() - lastTry < 15000) return; connect(false, true); };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, h, { passive: true }); });
+    setInterval(function () { if (!document.hidden && get(K_ON) && token && !busy && Date.now() < tokenExp - 60000) connect(false, true); }, 45000);
   }
   function schedule() { if (!get(K_ON) || !token) return; clearTimeout(timer); timer = setTimeout(function () { if (busy) return schedule(); busy = true; setState('sync'); getToken(false).then(push).then(function () { setState('ok'); }).catch(function (e) { if (e.status === 401) token = null; setState('err', 'Tap Sync now to save (' + (e.message || 'error') + ').'); }).then(function () { busy = false; }); }, 3500); }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && get(K_ON) && token && !busy) connect(false); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && get(K_ON) && token && !busy && Date.now() < tokenExp - 60000) connect(false, true); });
   window.addEventListener('pagehide', function () { /* unsaved changes are flushed by the timer on next open */ });
 
-  function start() { mount(); ready = !get(K_ON); if (get(K_ON) && cid()) { state = 'off'; render(); connect(false); } else { ready = true; } }
+  function start() { mount(); ready = !get(K_ON); ready = true; if (get(K_ON) && cid()) { state = 'off'; render(); connect(false, true); } arm(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.__cloudSync = { connect: connect, collect: collect };
 })();
